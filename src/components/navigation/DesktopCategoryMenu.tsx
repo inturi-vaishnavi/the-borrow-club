@@ -55,7 +55,7 @@ export function DesktopCategoryMenu({
       ref={menuRef}
       id="desktop-category-menu"
       aria-label="Browse categories"
-      className="fixed left-1/2 top-20 z-[55] max-h-[calc(100vh-6rem)] w-[calc(100vw-2rem)] max-w-4xl -translate-x-1/2 overflow-y-auto rounded-b-[1.5rem] border border-t-0 border-forest/10 bg-cream shadow-soft"
+      className="fixed left-1/2 top-20 z-[55] max-h-[calc(100vh-6rem)] w-[calc(100vw-2rem)] max-w-4xl -translate-x-1/2 overflow-y-auto rounded-b-[1.5rem] border border-t-0 border-border bg-background shadow-soft"
     >
       <div className="grid gap-3 p-5 sm:grid-cols-2 lg:grid-cols-4">
         {categories.map((category) => (
@@ -69,12 +69,12 @@ export function DesktopCategoryMenu({
               onClick={onClose}
               className={({ isActive }) =>
                 cn(
-                  'flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-semibold text-forest hover:bg-forest/5',
-                  isActive && 'bg-forest/5',
+                  'flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-semibold text-primary hover:bg-primary/5',
+                  isActive && 'bg-powder-blue/35',
                 )
               }
             >
-              <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-sage-soft/70">
+              <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-powder-blue/55">
                 <CategoryIcon
                   iconName={category.iconName}
                   className="size-4"

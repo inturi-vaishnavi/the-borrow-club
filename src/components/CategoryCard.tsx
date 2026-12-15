@@ -11,9 +11,9 @@ export interface CategoryCardProps {
 }
 
 const toneStyles = {
-  cream: 'bg-cream-strong/70',
-  sage: 'bg-sage-soft/75',
-  beige: 'bg-warm-soft/55',
+  cream: 'bg-warm-linen/70',
+  sage: 'bg-silver-mist/75',
+  beige: 'bg-warm-linen/55',
 }
 
 export function CategoryCard({
@@ -32,18 +32,18 @@ export function CategoryCard({
       onClick={() => onSelect(filterValue)}
       className={`rounded-card border px-3 py-4 text-center transition-colors ${toneStyles[tone]} ${
         isSelected
-          ? 'border-forest shadow-soft'
-          : 'border-forest/10 hover:border-forest/30'
+          ? 'border-primary shadow-soft'
+          : 'border-border hover:border-primary/30'
       }`}
     >
       <span className="mx-auto inline-flex size-12 items-center justify-center">
         <CategoryIcon
           iconName={iconName}
           strokeWidth={1.65}
-          className="size-7 text-forest"
+          className="size-7 text-primary"
         />
       </span>
-      <h3 className="mt-2 text-sm font-semibold text-forest">{name}</h3>
+      <h3 className="mt-2 text-sm font-semibold text-primary">{name}</h3>
     </button>
   )
 }

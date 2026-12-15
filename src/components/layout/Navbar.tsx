@@ -1,8 +1,10 @@
 import { useRef, useState } from 'react'
-import { MapPin, Menu, X } from 'lucide-react'
+import { Menu, X } from 'lucide-react'
 import { Link, NavLink } from 'react-router-dom'
+import { useLocationPreference } from '../../hooks/useLocationPreference'
 import { cn } from '../../lib/cn'
 import { DesktopCategoryMenu } from '../navigation/DesktopCategoryMenu'
+import { LocationSelector } from '../navigation/LocationSelector'
 import { MobileCategoryDrawer } from '../navigation/MobileCategoryDrawer'
 
 const navLinks = [
@@ -12,14 +14,15 @@ const navLinks = [
 export function Navbar() {
   const [isCategoryMenuOpen, setIsCategoryMenuOpen] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+  const [selectedLocation, setSelectedLocation] = useLocationPreference()
   const categoryTriggerRef = useRef<HTMLButtonElement>(null)
   const mobileTriggerRef = useRef<HTMLButtonElement>(null)
 
   return (
-    <header className="sticky top-0 z-50 border-b border-forest/10 bg-cream/95 backdrop-blur">
+    <header className="sticky top-0 z-50 border-b border-border/70 bg-background/95 backdrop-blur">
       <a
         href="#main-content"
-        className="sr-only z-[60] bg-forest px-4 py-3 text-cream focus:not-sr-only focus:absolute focus:left-4 focus:top-4"
+        className="sr-only z-[60] bg-primary px-4 py-3 text-background focus:not-sr-only focus:absolute focus:left-4 focus:top-4"
       >
         Skip to main content
       </a>
@@ -31,10 +34,10 @@ export function Navbar() {
           aria-label="The Borrow Club, home"
           className="flex items-center gap-3"
         >
-          <span className="font-serif text-lg font-semibold tracking-tight text-forest sm:text-xl">
+          <span className="font-serif text-lg font-semibold tracking-tight text-primary sm:text-xl">
             The Borrow Club
           </span>
-          <span className="hidden border-l border-forest/20 pl-3 text-xs uppercase tracking-[0.18em] text-forest/65 lg:inline">
+          <span className="hidden border-l border-border pl-3 text-xs uppercase tracking-[0.18em] text-muted-text lg:inline">
             Borrow. Share. Belong.
           </span>
         </Link>
@@ -48,8 +51,8 @@ export function Navbar() {
             onClick={() => setIsCategoryMenuOpen(false)}
             className={({ isActive }) =>
               cn(
-                'text-sm font-medium transition-colors hover:text-forest',
-                isActive ? 'text-forest' : 'text-forest/75',
+                'text-sm font-medium transition-colors hover:text-primary',
+                isActive ? 'text-primary' : 'text-text/75',
               )
             }
           >
@@ -73,7 +76,7 @@ export function Navbar() {
               onClick={() =>
                 setIsCategoryMenuOpen((isOpen) => !isOpen)
               }
-              className="inline-flex h-10 items-center gap-1 text-sm font-medium text-forest/75 transition-colors hover:text-forest"
+              className="inline-flex h-10 items-center gap-1 text-sm font-medium text-text/75 transition-colors hover:text-primary"
             >
               Categories
               <span
@@ -100,36 +103,38 @@ export function Navbar() {
               onClick={() => setIsCategoryMenuOpen(false)}
               className={({ isActive }) =>
                 cn(
-                  'text-sm font-medium transition-colors hover:text-forest',
-                  isActive ? 'text-forest' : 'text-forest/75',
+                  'text-sm font-medium transition-colors hover:text-primary',
+                  isActive ? 'text-primary' : 'text-text/75',
                 )
               }
             >
               {link.label}
             </NavLink>
           ))}
-          <span
-            aria-label="Marketplace location: Hyderabad"
-            className="flex items-center gap-1.5 text-sm font-medium text-forest/65"
+          <LocationSelector
+            value={selectedLocation}
+            onChange={setSelectedLocation}
+          />
+          <NavLink
+            to="/login"
+            className="inline-flex h-10 items-center rounded-pill border border-primary/25 px-5 text-sm font-medium text-text/70 hover:border-primary/50 hover:text-primary"
           >
-            <MapPin aria-hidden="true" className="size-4" />
-            Hyderabad
-          </span>
-          <span
-            aria-disabled="true"
-            className="inline-flex h-10 items-center rounded-pill border border-forest/25 px-5 text-sm font-medium text-forest/70"
+            Login
+          </NavLink>
+          <NavLink
+            to="/profile"
+            className="text-sm font-medium text-text/70 hover:text-primary"
           >
-            Login / Profile
-          </span>
+            Profile
+          </NavLink>
         </nav>
 
-        <span
-          aria-label="Marketplace location: Hyderabad"
-          className="hidden items-center gap-1.5 text-sm font-medium text-forest/65 md:flex lg:hidden"
-        >
-          <MapPin aria-hidden="true" className="size-4" />
-          Hyderabad
-        </span>
+        <div className="hidden md:flex lg:hidden">
+          <LocationSelector
+            value={selectedLocation}
+            onChange={setSelectedLocation}
+          />
+        </div>
 
         <button
           ref={mobileTriggerRef}
@@ -141,7 +146,7 @@ export function Navbar() {
             isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'
           }
           onClick={() => setIsMobileMenuOpen((open) => !open)}
-          className="inline-flex size-11 items-center justify-center rounded-pill border border-forest/15 text-forest lg:hidden"
+          className="inline-flex size-11 items-center justify-center rounded-pill border border-border text-primary lg:hidden"
         >
           {isMobileMenuOpen ? (
             <X aria-hidden="true" className="size-5" />
@@ -155,6 +160,8 @@ export function Navbar() {
         isOpen={isMobileMenuOpen}
         onClose={() => setIsMobileMenuOpen(false)}
         triggerRef={mobileTriggerRef}
+        selectedLocation={selectedLocation}
+        onLocationChange={setSelectedLocation}
       />
     </header>
   )

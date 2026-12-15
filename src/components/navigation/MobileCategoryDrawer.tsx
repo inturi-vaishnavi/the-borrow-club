@@ -1,21 +1,27 @@
 import { useEffect, useRef, type RefObject } from 'react'
 import { createPortal } from 'react-dom'
-import { MapPin, X } from 'lucide-react'
+import { X } from 'lucide-react'
 import { NavLink } from 'react-router-dom'
+import type { LocationOption } from '../../hooks/useLocationPreference'
 import { categories } from '../../data/categories'
 import { cn } from '../../lib/cn'
 import { CategoryIcon } from './CategoryIcon'
+import { LocationSelector } from './LocationSelector'
 
 interface MobileCategoryDrawerProps {
   isOpen: boolean
   onClose: () => void
   triggerRef: RefObject<HTMLButtonElement | null>
+  selectedLocation: LocationOption
+  onLocationChange: (location: LocationOption) => void
 }
 
 export function MobileCategoryDrawer({
   isOpen,
   onClose,
   triggerRef,
+  selectedLocation,
+  onLocationChange,
 }: MobileCategoryDrawerProps) {
   const drawerRef = useRef<HTMLDivElement>(null)
   const closeButtonRef = useRef<HTMLButtonElement>(null)
@@ -71,7 +77,7 @@ export function MobileCategoryDrawer({
     <div id="mobile-navigation" className="fixed inset-0 z-[70] lg:hidden">
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-ink/35"
+        className="absolute inset-0 bg-text/35"
         onClick={onClose}
       />
       <div
@@ -79,17 +85,17 @@ export function MobileCategoryDrawer({
         role="dialog"
         aria-modal="true"
         aria-labelledby="mobile-navigation-title"
-        className="absolute right-0 top-0 h-dvh w-[calc(100vw-1rem)] max-w-sm overflow-y-auto bg-cream shadow-soft"
+        className="absolute right-0 top-0 h-dvh w-[calc(100vw-1rem)] max-w-sm overflow-y-auto bg-background shadow-soft"
       >
-        <div className="flex h-20 items-center justify-between border-b border-forest/10 px-5">
+        <div className="flex h-20 items-center justify-between border-b border-border px-5">
           <div>
             <p
               id="mobile-navigation-title"
-              className="font-serif text-lg font-semibold text-forest"
+              className="font-serif text-lg font-semibold text-primary"
             >
               The Borrow Club
             </p>
-            <p className="text-[0.65rem] uppercase tracking-[0.16em] text-forest/60">
+            <p className="text-[0.65rem] uppercase tracking-[0.16em] text-muted-text">
               Borrow. Share. Belong.
             </p>
           </div>
@@ -98,29 +104,41 @@ export function MobileCategoryDrawer({
             type="button"
             aria-label="Close navigation drawer"
             onClick={onClose}
-            className="inline-flex size-11 items-center justify-center rounded-pill border border-forest/15 text-forest hover:bg-forest/5"
+            className="inline-flex size-11 items-center justify-center rounded-pill border border-border text-primary hover:bg-primary/5"
           >
             <X aria-hidden="true" className="size-5" />
           </button>
         </div>
 
         <nav aria-label="Mobile navigation" className="px-5 py-6">
-          <span
-            aria-label="Marketplace location: Hyderabad"
-            className="flex items-center gap-2 py-3 text-sm font-medium text-forest/65"
-          >
-            <MapPin aria-hidden="true" className="size-4" />
-            Hyderabad
-          </span>
+          <div className="py-3">
+            <LocationSelector
+              value={selectedLocation}
+              onChange={onLocationChange}
+              compact
+            />
+          </div>
 
-          <div className="mt-2 border-t border-forest/10 pt-4">
+          <div className="mt-2 border-t border-border pt-4">
+            <NavLink
+              to="/"
+              onClick={onClose}
+              className={({ isActive }) =>
+                cn(
+                  'block rounded-lg px-3 py-3 text-base font-semibold text-primary hover:bg-primary/5',
+                  isActive && 'bg-powder-blue/35',
+                )
+              }
+            >
+              Home
+            </NavLink>
             <NavLink
               to="/browse"
               onClick={onClose}
               className={({ isActive }) =>
                 cn(
-                  'block rounded-lg px-3 py-3 text-base font-semibold text-forest hover:bg-forest/5',
-                  isActive && 'bg-forest/5',
+                  'block rounded-lg px-3 py-3 text-base font-semibold text-primary hover:bg-primary/5',
+                  isActive && 'bg-powder-blue/35',
                 )
               }
             >
@@ -131,8 +149,8 @@ export function MobileCategoryDrawer({
               onClick={onClose}
               className={({ isActive }) =>
                 cn(
-                  'block rounded-lg px-3 py-3 text-base font-semibold text-forest hover:bg-forest/5',
-                  isActive && 'bg-forest/5',
+                  'block rounded-lg px-3 py-3 text-base font-semibold text-primary hover:bg-primary/5',
+                  isActive && 'bg-powder-blue/35',
                 )
               }
             >
@@ -140,11 +158,11 @@ export function MobileCategoryDrawer({
             </NavLink>
           </div>
 
-          <div className="mt-5 border-t border-forest/10 pt-5">
-            <p className="px-3 text-xs font-semibold uppercase tracking-[0.18em] text-warm">
+          <div className="mt-5 border-t border-border pt-5">
+            <p className="px-3 text-xs font-semibold uppercase tracking-[0.18em] text-dusty-rose">
               Categories
             </p>
-            <div className="mt-3 divide-y divide-forest/10 border-y border-forest/10">
+            <div className="mt-3 divide-y divide-border border-y border-border">
               {categories.map((category) => (
                 <NavLink
                   key={category.slug}
@@ -152,12 +170,12 @@ export function MobileCategoryDrawer({
                   onClick={onClose}
                   className={({ isActive }) =>
                     cn(
-                      'flex min-h-12 items-center gap-3 px-3 py-3 text-sm font-semibold text-forest hover:bg-forest/5',
-                      isActive && 'bg-forest/5',
+                      'flex min-h-12 items-center gap-3 px-3 py-3 text-sm font-semibold text-primary hover:bg-primary/5',
+                      isActive && 'bg-powder-blue/35',
                     )
                   }
                 >
-                  <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-sage-soft/70">
+                  <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-powder-blue/55">
                     <CategoryIcon
                       iconName={category.iconName}
                       className="size-4"
@@ -169,12 +187,22 @@ export function MobileCategoryDrawer({
             </div>
           </div>
 
-          <span
-            aria-disabled="true"
-            className="mt-6 inline-flex h-11 w-full items-center justify-center rounded-pill border border-forest/25 px-5 text-sm font-medium text-forest/70"
-          >
-            Login / Profile
-          </span>
+          <div className="mt-6 grid grid-cols-2 gap-3">
+            <NavLink
+              to="/login"
+              onClick={onClose}
+              className="inline-flex h-11 items-center justify-center rounded-pill border border-primary/25 px-5 text-sm font-medium text-text/70 hover:border-primary/50 hover:text-primary"
+            >
+              Login
+            </NavLink>
+            <NavLink
+              to="/profile"
+              onClick={onClose}
+              className="inline-flex h-11 items-center justify-center rounded-pill border border-primary/25 px-5 text-sm font-medium text-text/70 hover:border-primary/50 hover:text-primary"
+            >
+              Profile
+            </NavLink>
+          </div>
         </nav>
       </div>
     </div>,

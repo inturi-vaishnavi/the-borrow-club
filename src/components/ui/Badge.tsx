@@ -2,16 +2,19 @@ import type { HTMLAttributes } from 'react'
 import { cn } from '../../lib/cn'
 
 export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
-  tone?: 'sage' | 'warm'
+  tone?: 'sage' | 'warm' | 'powder' | 'linen' | 'accent'
 }
 
 const toneStyles = {
-  sage: 'bg-sage-soft text-forest',
-  warm: 'bg-warm-soft text-warm',
+  sage: 'bg-powder-blue/55 text-primary',
+  warm: 'bg-warm-linen text-text',
+  powder: 'bg-powder-blue/55 text-primary',
+  linen: 'bg-warm-linen text-text',
+  accent: 'bg-accent text-primary',
 }
 
 export function Badge({
-  tone = 'sage',
+  tone = 'powder',
   className,
   ...props
 }: BadgeProps) {

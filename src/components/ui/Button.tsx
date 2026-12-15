@@ -12,11 +12,11 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variantStyles: Record<ButtonVariant, string> = {
   primary:
-    'bg-forest text-cream hover:bg-forest-soft active:bg-forest',
+    'bg-primary text-background hover:bg-primary-soft active:bg-primary',
   secondary:
-    'bg-sage text-forest hover:bg-sage-soft active:bg-sage',
+    'bg-powder-blue text-primary hover:bg-silver-mist active:bg-powder-blue',
   outline:
-    'border border-forest/30 bg-transparent text-forest hover:bg-forest/5 active:bg-forest/10',
+    'border border-primary/30 bg-transparent text-primary hover:bg-primary/5 active:bg-primary/10',
 }
 
 const sizeStyles: Record<ButtonSize, string> = {
