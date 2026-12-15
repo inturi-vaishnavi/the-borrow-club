@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#F1EEE5"/>
+  <rect x="236" y="170" width="328" height="260" rx="28" fill="#DCE3DA" stroke="#243B2F" stroke-width="10"/>
+  <circle cx="400" cy="300" r="78" fill="#91A18E" opacity=".55"/>
+  <path d="M370 300l20 20 42-48" fill="none" stroke="#243B2F" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="400" y="485" text-anchor="middle" fill="#243B2F" font-family="Arial, sans-serif" font-size="22" font-weight="700">ITEM IMAGE</text>
+</svg>

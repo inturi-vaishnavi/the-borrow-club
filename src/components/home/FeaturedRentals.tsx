@@ -1,10 +1,10 @@
 import { SearchX } from 'lucide-react'
-import type { ProductCardProps } from '../ProductCard'
+import type { MarketplaceListing } from '../../types/marketplace'
 import { ProductCard } from '../ProductCard'
 import { Button } from '../ui/Button'
 
 interface FeaturedRentalsProps {
-  items: ProductCardProps[]
+  items: MarketplaceListing[]
   query: string
   selectedCategory: string | null
   onResetFilters: () => void
@@ -52,7 +52,7 @@ export function FeaturedRentals({
         {items.length > 0 ? (
           <div className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
             {items.map((item) => (
-              <ProductCard key={item.name} {...item} />
+              <ProductCard key={item.id} {...item} />
             ))}
           </div>
         ) : (
