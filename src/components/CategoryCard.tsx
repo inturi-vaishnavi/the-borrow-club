@@ -15,6 +15,9 @@ export interface CategoryCardProps {
   name: string
   iconName: CategoryIconName
   tone: 'cream' | 'sage' | 'beige'
+  filterValue: string
+  isSelected: boolean
+  onSelect: (filterValue: string) => void
 }
 
 const iconMap: Record<CategoryIconName, LucideIcon> = {
@@ -38,12 +41,23 @@ export function CategoryCard({
   name,
   iconName,
   tone,
+  filterValue,
+  isSelected,
+  onSelect,
 }: CategoryCardProps) {
   const Icon = iconMap[iconName]
 
   return (
-    <article
-      className={`rounded-card border border-forest/10 px-3 py-4 text-center ${toneStyles[tone]}`}
+    <button
+      type="button"
+      aria-label={`Filter rentals by ${name}`}
+      aria-pressed={isSelected}
+      onClick={() => onSelect(filterValue)}
+      className={`rounded-card border px-3 py-4 text-center transition-colors ${toneStyles[tone]} ${
+        isSelected
+          ? 'border-forest shadow-soft'
+          : 'border-forest/10 hover:border-forest/30'
+      }`}
     >
       <span className="mx-auto inline-flex size-12 items-center justify-center">
         <Icon
@@ -53,6 +67,6 @@ export function CategoryCard({
         />
       </span>
       <h3 className="mt-2 text-sm font-semibold text-forest">{name}</h3>
-    </article>
+    </button>
   )
 }

@@ -1,12 +1,12 @@
 import { useState } from 'react'
 import { MapPin, Menu, X } from 'lucide-react'
+import { Link, NavLink } from 'react-router-dom'
 import { cn } from '../../lib/cn'
 
 const navLinks = [
-  { label: 'Explore', href: '#explore' },
-  { label: 'Categories', href: '#categories' },
-  { label: 'How it works', href: '#how-it-works' },
-  { label: 'List & earn', href: '#list-an-item' },
+  { label: 'Browse', to: '/browse' },
+  { label: 'Categories', to: '/categories/cameras' },
+  { label: 'List Your Item', to: '/list-item' },
 ] as const
 
 export function Navbar() {
@@ -24,8 +24,8 @@ export function Navbar() {
       </a>
 
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-10">
-        <a
-          href="#top"
+        <Link
+          to="/"
           aria-label="The Borrow Club, home"
           className="flex items-center gap-3"
         >
@@ -35,26 +35,38 @@ export function Navbar() {
           <span className="hidden border-l border-forest/20 pl-3 text-xs uppercase tracking-[0.18em] text-forest/65 lg:inline">
             Borrow. Share. Belong.
           </span>
-        </a>
+        </Link>
 
         <nav
           aria-label="Primary navigation"
           className="hidden items-center gap-6 lg:flex"
         >
           {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="text-sm font-medium text-forest/75 transition-colors hover:text-forest"
+            <NavLink
+              key={link.to}
+              to={link.to}
+              className={({ isActive }) =>
+                cn(
+                  'text-sm font-medium transition-colors hover:text-forest',
+                  isActive ? 'text-forest' : 'text-forest/75',
+                )
+              }
             >
               {link.label}
-            </a>
+            </NavLink>
           ))}
+          <span
+            aria-label="Marketplace location: Hyderabad"
+            className="flex items-center gap-1.5 text-sm font-medium text-forest/65"
+          >
+            <MapPin aria-hidden="true" className="size-4" />
+            Hyderabad
+          </span>
           <span
             aria-disabled="true"
             className="inline-flex h-10 items-center rounded-pill border border-forest/25 px-5 text-sm font-medium text-forest/70"
           >
-            Sign in
+            Login / Profile
           </span>
         </nav>
 
@@ -98,20 +110,25 @@ export function Navbar() {
             Hyderabad
           </span>
           {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
+            <NavLink
+              key={link.to}
+              to={link.to}
               onClick={closeMenu}
-              className="rounded-lg px-3 py-3 text-base font-medium text-forest hover:bg-forest/5"
+              className={({ isActive }) =>
+                cn(
+                  'rounded-lg px-3 py-3 text-base font-medium text-forest hover:bg-forest/5',
+                  isActive && 'bg-forest/5',
+                )
+              }
             >
               {link.label}
-            </a>
+            </NavLink>
           ))}
           <span
             aria-disabled="true"
             className="mt-3 inline-flex h-11 items-center justify-center rounded-pill border border-forest/25 px-5 text-sm font-medium text-forest/70"
           >
-            Sign in
+            Login / Profile
           </span>
         </nav>
       </div>

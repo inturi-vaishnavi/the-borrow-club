@@ -102,3 +102,65 @@
 - **Verified:** `npm run build` completed successfully.
 - **Verified:** `npm run lint` completed successfully.
 - **Not yet verified:** Browser visual comparison and accessibility audits.
+
+## 15 December 2026 - Functional Marketplace Search
+
+### Search and category filtering
+
+- Made the homepage search input controlled by React state.
+- Added case-insensitive matching across rental names, categories, and descriptive text.
+- Made all eight category cards selectable with accessible pressed states.
+- Combined search and category filters in one filtered rental list.
+- Added visible result counts and a clear-filters reset action.
+- Added a clean empty state with a reset action when no rentals match.
+- Kept the Hyderabad context, existing visual design, product imagery, and sample rental data.
+- Kept backend, authentication, booking, and payment behavior out of scope.
+- **Verified:** `npm run build` completed successfully.
+- **Verified:** `npm run lint` completed successfully.
+- **Not yet verified:** Browser interaction tests, automated filter tests, and accessibility audits.
+
+## 15 December 2026 - Filtered Results Layout
+
+### Search result placement
+
+- Positioned active filtered rental results immediately after the hero/search section.
+- Kept category browsing below active results and restored the original category-first order when filters are cleared.
+- Reused the existing filtering state, `FeaturedRentals`, and `CategorySection` components without duplicate filter logic.
+- Updated the active results heading to distinguish matching rentals from the default featured section.
+- Preserved the existing result count, clear-filters control, empty state, responsive layout, and Hyderabad context.
+- **Verified:** `npm run build` completed successfully.
+- **Verified:** `npm run lint` completed successfully.
+- **Verified:** `git diff --check` completed successfully.
+- **Not yet verified:** Browser interaction tests and responsive visual comparison.
+
+## 15 December 2026 - Multi-page Routing Foundation
+
+### Routing milestone 1
+
+- Installed `react-router-dom` for client-side routing.
+- Moved the existing homepage composition into `HomePage` while preserving its current design and filtering behavior.
+- Added routes for `/`, `/browse`, `/item/:id`, `/categories/:slug`, and `/list-item`.
+- Added a shared `AppShell` route layout with the existing Navbar, route outlet, and Footer.
+- Added simple placeholder pages for routes that are not implemented yet.
+- Added a 404 route with a link back to the homepage.
+- Updated desktop and mobile navigation to use React Router `Link` and `NavLink`.
+- Preserved the Hyderabad location and visual-only Login/Profile placeholder.
+- **Verified:** `npm run build` completed successfully.
+- **Verified:** `npm run lint` completed successfully.
+- **Verified:** `git diff --check` completed successfully.
+- **Verified:** Direct HTTP requests to `/`, `/browse`, `/item/canon-dslr`, `/categories/cameras`, `/list-item`, and `/unknown-route` returned 200 from the Vite server.
+- **Not yet verified:** Browser route navigation, mobile keyboard interaction, and rendered route content.
+
+## 15 December 2026 - Permanent Homepage Order
+
+### Homepage structure
+
+- Made `FeaturedRentals` permanently follow `HomeHero`.
+- Made `CategorySection` permanently follow `FeaturedRentals`.
+- Removed the conditional section-reordering logic introduced by the earlier layout attempt.
+- Kept the existing filtering state, matching results, empty state, and clear-filters behavior unchanged.
+- Preserved the approved spacing, responsive layout, and Hyderabad context.
+- **Verified:** `npm run build` completed successfully.
+- **Verified:** `npm run lint` completed successfully.
+- **Verified:** `git diff --check` completed successfully.
+- **Not yet verified:** Browser interaction tests and responsive visual comparison.

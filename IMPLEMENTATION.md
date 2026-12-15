@@ -15,6 +15,11 @@ This checklist is the master implementation plan for The Borrow Club. Every task
 - [x] Verify `@import "tailwindcss";` is present in the global stylesheet.
 - [ ] Verify Lucide React is installed and importable without adding dependencies.
 - [x] Review the Vite and TypeScript configuration for project-specific requirements.
+- [x] Install React Router for initial multi-page routing.
+- [x] Add shared route layout with Navbar, route outlet, and Footer.
+- [x] Add initial routes for Home, Browse Rentals, Item Details, Category, and List Your Item.
+- [x] Add a 404 route with a link back home.
+- [x] Use React Router Link/NavLink for internal navigation.
 
 **Acceptance criteria:** A clean install, development server, production build, and lint command all complete without errors. The current starter remains visible until application work begins.
 
@@ -82,15 +87,17 @@ This checklist is the master implementation plan for The Borrow Club. Every task
 
 ## Milestone 5: Search, Categories and Filters
 
-- [ ] Add a search input with accessible labeling.
-- [ ] Implement case-insensitive text search across relevant listing fields.
-- [ ] Add category options derived from available listing data.
+- [x] Add a search input with accessible labeling.
+- [x] Implement case-insensitive text search across relevant listing fields.
+- [x] Add category options derived from available listing data.
 - [ ] Add price-range filtering.
 - [ ] Add availability/date filtering where booking dates are available.
 - [ ] Add location or distance filtering only when location data is defined.
-- [ ] Add clear/reset filter controls.
-- [ ] Add visible result counts.
-- [ ] Handle no-results states with useful reset actions.
+- [x] Add clear/reset filter controls.
+- [x] Add visible result counts.
+- [x] Handle no-results states with useful reset actions.
+- [x] Keep featured rentals immediately after the hero in every filter state.
+- [x] Keep category browsing after featured rentals in every filter state.
 - [ ] Preserve filter state during in-session navigation where appropriate.
 - [ ] Verify search and filters compose correctly rather than overwrite one another.
 

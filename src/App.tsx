@@ -1,19 +1,24 @@
+import { Route, Routes } from 'react-router-dom'
 import { AppShell } from './components/layout/AppShell'
-import { CategorySection } from './components/home/CategorySection'
-import { FeaturedRentals } from './components/home/FeaturedRentals'
-import { HomeHero } from './components/home/HomeHero'
-import { HowItWorks } from './components/home/HowItWorks'
-import { ListItemBanner } from './components/home/ListItemBanner'
+import { BrowsePage } from './pages/BrowsePage'
+import { CategoryPage } from './pages/CategoryPage'
+import { HomePage } from './pages/HomePage'
+import { ItemDetailsPage } from './pages/ItemDetailsPage'
+import { ListItemPage } from './pages/ListItemPage'
+import { NotFoundPage } from './pages/NotFoundPage'
 
 function App() {
   return (
-    <AppShell>
-      <HomeHero />
-      <CategorySection />
-      <FeaturedRentals />
-      <HowItWorks />
-      <ListItemBanner />
-    </AppShell>
+    <Routes>
+      <Route element={<AppShell />}>
+        <Route index element={<HomePage />} />
+        <Route path="browse" element={<BrowsePage />} />
+        <Route path="item/:id" element={<ItemDetailsPage />} />
+        <Route path="categories/:slug" element={<CategoryPage />} />
+        <Route path="list-item" element={<ListItemPage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+    </Routes>
   )
 }
 

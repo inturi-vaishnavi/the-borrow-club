@@ -1,7 +1,15 @@
 import { CategoryCard } from '../CategoryCard'
 import { popularCategories } from '../../data/marketplace'
 
-export function CategorySection() {
+interface CategorySectionProps {
+  selectedCategory: string | null
+  onCategorySelect: (category: string) => void
+}
+
+export function CategorySection({
+  selectedCategory,
+  onCategorySelect,
+}: CategorySectionProps) {
   return (
     <section
       id="categories"
@@ -28,6 +36,9 @@ export function CategorySection() {
               name={category.name}
               iconName={category.iconName}
               tone={category.tone}
+              filterValue={category.filterValue}
+              isSelected={selectedCategory === category.filterValue}
+              onSelect={onCategorySelect}
             />
           ))}
         </div>

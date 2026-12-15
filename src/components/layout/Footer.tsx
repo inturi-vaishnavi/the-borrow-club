@@ -1,8 +1,9 @@
+import { Link } from 'react-router-dom'
+
 const footerLinks = [
-  { label: 'Explore', href: '#explore' },
-  { label: 'Categories', href: '#categories' },
-  { label: 'How it works', href: '#how-it-works' },
-  { label: 'List & earn', href: '#list-an-item' },
+  { label: 'Browse', to: '/browse' },
+  { label: 'Categories', to: '/categories/cameras' },
+  { label: 'List Your Item', to: '/list-item' },
 ] as const
 
 export function Footer() {
@@ -25,13 +26,13 @@ export function Footer() {
         <nav aria-label="Footer navigation">
           <ul className="flex flex-wrap gap-x-6 gap-y-3">
             {footerLinks.map((link) => (
-              <li key={link.href}>
-                <a
-                  href={link.href}
+              <li key={link.to}>
+                <Link
+                  to={link.to}
                   className="text-sm font-medium text-forest/70 hover:text-forest"
                 >
                   {link.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

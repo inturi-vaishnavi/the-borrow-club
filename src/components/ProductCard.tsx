@@ -7,6 +7,7 @@ export interface ProductCardProps {
   imageAlt: string
   name: string
   category: string
+  description: string
   dailyRentalPrice: number
   location: string
 }

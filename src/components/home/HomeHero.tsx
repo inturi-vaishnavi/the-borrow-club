@@ -1,6 +1,11 @@
 import { MarketplaceSearch } from '../MarketplaceSearch'
 
-export function HomeHero() {
+interface HomeHeroProps {
+  query: string
+  onQueryChange: (query: string) => void
+}
+
+export function HomeHero({ query, onQueryChange }: HomeHeroProps) {
   return (
     <section
       id="top"
@@ -34,7 +39,7 @@ export function HomeHero() {
             resources.
           </p>
 
-          <MarketplaceSearch />
+          <MarketplaceSearch query={query} onQueryChange={onQueryChange} />
 
           <div className="mt-5 flex flex-wrap items-center gap-2">
             <span className="mr-1 text-xs font-semibold text-forest/65">

@@ -14,6 +14,7 @@ export interface MarketplaceCategory {
   id: CategoryIconName
   name: string
   iconName: CategoryIconName
+  filterValue: string
   tone: 'cream' | 'sage' | 'beige'
 }
 
@@ -22,48 +23,56 @@ export const popularCategories: MarketplaceCategory[] = [
     id: 'camera',
     name: 'Photography',
     iconName: 'camera',
+    filterValue: 'Cameras',
     tone: 'cream',
   },
   {
     id: 'projector',
     name: 'Entertainment',
     iconName: 'projector',
+    filterValue: 'Projectors',
     tone: 'sage',
   },
   {
     id: 'tools',
     name: 'Tools & DIY',
     iconName: 'tools',
+    filterValue: 'Power tools',
     tone: 'beige',
   },
   {
     id: 'camping',
     name: 'Camping & Travel',
     iconName: 'camping',
+    filterValue: 'Camping',
     tone: 'cream',
   },
   {
     id: 'events',
     name: 'Home & Kitchen',
     iconName: 'events',
+    filterValue: 'Home & Kitchen',
     tone: 'sage',
   },
   {
     id: 'kitchen',
     name: 'Events & Parties',
     iconName: 'kitchen',
+    filterValue: 'Event supplies',
     tone: 'beige',
   },
   {
     id: 'sports',
     name: 'Sports & Fitness',
     iconName: 'sports',
+    filterValue: 'Sports & Fitness',
     tone: 'cream',
   },
   {
     id: 'travel',
     name: 'Travel Essentials',
     iconName: 'travel',
+    filterValue: 'Travel Essentials',
     tone: 'sage',
   },
 ]
@@ -75,6 +84,8 @@ export const featuredRentals: ProductCardProps[] = [
     imageAlt: 'Canon DSLR camera with a lens',
     name: 'Canon DSLR Camera',
     category: 'Cameras',
+    description:
+      'A reliable DSLR camera for weddings, portraits and weekend shoots.',
     dailyRentalPrice: 850,
     location: 'Gachibowli',
   },
@@ -84,6 +95,8 @@ export const featuredRentals: ProductCardProps[] = [
     imageAlt: 'Home projector set up for a movie screening',
     name: 'Epson Home Projector',
     category: 'Projectors',
+    description:
+      'A bright HD projector for movie nights, presentations and match screenings.',
     dailyRentalPrice: 1200,
     location: 'Kondapur',
   },
@@ -93,6 +106,8 @@ export const featuredRentals: ProductCardProps[] = [
     imageAlt: 'Cordless drill and tools on a workbench',
     name: 'Cordless Drill',
     category: 'Power tools',
+    description:
+      'A cordless drill toolkit for furniture assembly, repairs and home DIY.',
     dailyRentalPrice: 450,
     location: 'Miyapur',
   },
@@ -102,6 +117,8 @@ export const featuredRentals: ProductCardProps[] = [
     imageAlt: 'Camping tent pitched outdoors',
     name: 'Camping Tent (4 Person)',
     category: 'Camping',
+    description:
+      'A four-person tent for weekend camping and outdoor trips.',
     dailyRentalPrice: 650,
     location: 'Kukatpally',
   },
@@ -111,6 +128,8 @@ export const featuredRentals: ProductCardProps[] = [
     imageAlt: 'Stand mixer on a kitchen counter',
     name: 'Stand Mixer',
     category: 'Event supplies',
+    description:
+      'A kitchen stand mixer for baking, hosting and large family meals.',
     dailyRentalPrice: 1100,
     location: 'Banjara Hills',
   },
