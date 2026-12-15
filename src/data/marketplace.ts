@@ -1,81 +1,26 @@
 import type { ProductCardProps } from '../components/ProductCard'
+import { categories } from './categories'
 
-export type CategoryIconName =
-  | 'camera'
-  | 'projector'
-  | 'tools'
-  | 'camping'
-  | 'events'
-  | 'kitchen'
-  | 'sports'
-  | 'travel'
+export const popularCategories = categories.map((category) => ({
+  id: category.slug,
+  name: category.name,
+  iconName: category.iconName,
+  filterValue: category.slug,
+  tone: category.tone ?? 'cream',
+}))
 
-export interface MarketplaceCategory {
-  id: CategoryIconName
-  name: string
-  iconName: CategoryIconName
-  filterValue: string
-  tone: 'cream' | 'sage' | 'beige'
+export const categoryListingCategoryLabels: Readonly<
+  Record<string, readonly string[]>
+> = {
+  'photography-electronics': ['Cameras', 'Projectors'],
+  'home-appliances': ['Home & Kitchen'],
+  'occasion-wear': [],
+  'events-party-supplies': ['Event supplies'],
+  'tools-diy': ['Power tools'],
+  'sports-fitness': [],
+  'travel-essentials': ['Camping'],
+  'baby-family-essentials': [],
 }
-
-export const popularCategories: MarketplaceCategory[] = [
-  {
-    id: 'camera',
-    name: 'Photography',
-    iconName: 'camera',
-    filterValue: 'Cameras',
-    tone: 'cream',
-  },
-  {
-    id: 'projector',
-    name: 'Entertainment',
-    iconName: 'projector',
-    filterValue: 'Projectors',
-    tone: 'sage',
-  },
-  {
-    id: 'tools',
-    name: 'Tools & DIY',
-    iconName: 'tools',
-    filterValue: 'Power tools',
-    tone: 'beige',
-  },
-  {
-    id: 'camping',
-    name: 'Camping & Travel',
-    iconName: 'camping',
-    filterValue: 'Camping',
-    tone: 'cream',
-  },
-  {
-    id: 'events',
-    name: 'Home & Kitchen',
-    iconName: 'events',
-    filterValue: 'Home & Kitchen',
-    tone: 'sage',
-  },
-  {
-    id: 'kitchen',
-    name: 'Events & Parties',
-    iconName: 'kitchen',
-    filterValue: 'Event supplies',
-    tone: 'beige',
-  },
-  {
-    id: 'sports',
-    name: 'Sports & Fitness',
-    iconName: 'sports',
-    filterValue: 'Sports & Fitness',
-    tone: 'cream',
-  },
-  {
-    id: 'travel',
-    name: 'Travel Essentials',
-    iconName: 'travel',
-    filterValue: 'Travel Essentials',
-    tone: 'sage',
-  },
-]
 
 export const featuredRentals: ProductCardProps[] = [
   {

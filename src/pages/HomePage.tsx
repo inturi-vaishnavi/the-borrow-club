@@ -4,7 +4,10 @@ import { FeaturedRentals } from '../components/home/FeaturedRentals'
 import { HomeHero } from '../components/home/HomeHero'
 import { HowItWorks } from '../components/home/HowItWorks'
 import { ListItemBanner } from '../components/home/ListItemBanner'
-import { featuredRentals } from '../data/marketplace'
+import {
+  categoryListingCategoryLabels,
+  featuredRentals,
+} from '../data/marketplace'
 
 export function HomePage() {
   const [query, setQuery] = useState('')
@@ -19,8 +22,13 @@ export function HomePage() {
         [item.name, item.category, item.description].some((text) =>
           text.toLowerCase().includes(normalizedQuery),
         )
+      const listingCategoryLabels =
+        selectedCategory === null
+          ? []
+          : categoryListingCategoryLabels[selectedCategory] ?? []
       const matchesCategory =
-        selectedCategory === null || item.category === selectedCategory
+        selectedCategory === null ||
+        listingCategoryLabels.includes(item.category)
 
       return matchesQuery && matchesCategory
     })

@@ -1,4 +1,5 @@
 import {
+  Baby,
   Camera,
   CookingPot,
   Dumbbell,
@@ -6,10 +7,11 @@ import {
   Luggage,
   PartyPopper,
   Projector,
+  Shirt,
   TentTree,
   type LucideIcon,
 } from 'lucide-react'
-import type { CategoryIconName } from '../data/marketplace'
+import type { CategoryIconName } from '../types/marketplace'
 
 export interface CategoryCardProps {
   name: string
@@ -22,6 +24,12 @@ export interface CategoryCardProps {
 
 const iconMap: Record<CategoryIconName, LucideIcon> = {
   camera: Camera,
+  shirt: Shirt,
+  'party-popper': PartyPopper,
+  hammer: Hammer,
+  dumbbell: Dumbbell,
+  luggage: Luggage,
+  baby: Baby,
   projector: Projector,
   tools: Hammer,
   camping: TentTree,
