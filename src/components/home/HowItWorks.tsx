@@ -11,20 +11,21 @@ interface HowItWorksStep {
 const steps: HowItWorksStep[] = [
   {
     number: '1',
-    title: 'Find',
-    description: 'Discover items you need near you.',
+    title: 'Find an item',
+    description: 'Browse useful items from people near you.',
     icon: Search,
   },
   {
     number: '2',
-    title: 'Borrow',
-    description: 'Agree on rental terms with the owner.',
+    title: 'Request to rent it',
+    description:
+      'Send a request with your dates. The owner must approve it before it becomes a booking.',
     icon: CalendarDays,
   },
   {
     number: '3',
-    title: 'Return',
-    description: 'Give it back on time and keep the community going.',
+    title: 'Borrow and return it',
+    description: 'After approval, borrow the item and return it on time.',
     icon: PackageOpen,
   },
 ]
@@ -34,12 +35,12 @@ export function HowItWorks() {
     <section
       id="how-it-works"
       aria-labelledby="how-heading"
-      className="border-b border-forest/10"
+      className="border-b border-border"
     >
       <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8 lg:px-10">
         <h2
           id="how-heading"
-          className="font-serif text-3xl text-forest sm:text-4xl"
+          className="font-serif text-3xl text-primary sm:text-4xl"
         >
           How it works
         </h2>
@@ -48,16 +49,16 @@ export function HowItWorks() {
           {steps.map(({ number, title, description, icon: Icon }) => (
             <div
               key={number}
-              className="flex items-start gap-4 rounded-card border border-forest/10 bg-cream-strong/45 p-5"
+              className="flex items-start gap-4 border-y border-border py-5"
             >
-              <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-sage-soft text-forest">
+              <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-powder-blue/55 text-primary">
                 <Icon aria-hidden="true" className="size-5" />
               </span>
               <div>
-                <h3 className="font-serif text-lg font-semibold text-forest">
+                <h3 className="font-serif text-lg font-semibold text-primary">
                   {number}. {title}
                 </h3>
-                <p className="mt-1 text-sm leading-6 text-forest/65">
+                <p className="mt-1 text-sm leading-6 text-muted-text">
                   {description}
                 </p>
               </div>

@@ -35,7 +35,7 @@ export function LocationSelector({
 
           if (selectedOption) onChange(selectedOption)
         }}
-        className="appearance-none bg-transparent pr-5 text-sm font-medium text-text outline-none"
+        className="max-w-full appearance-none bg-transparent pr-5 text-sm font-medium text-text outline-none"
       >
         {LOCATION_OPTIONS.map((option) => (
           <option key={option} value={option}>
