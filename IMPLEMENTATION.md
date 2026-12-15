@@ -37,7 +37,11 @@ This checklist is the master implementation plan for The Borrow Club. Every task
 - [ ] Create reusable loading and skeleton components.
 - [ ] Create reusable empty-state and error-state components.
 - [ ] Document component usage and variant decisions.
-- [x] Create a responsive Navbar with brand, tagline, navigation links, visual-only sign-in, and mobile navigation.
+- [x] Create a responsive Navbar with brand, tagline, navigation links, visual-only Login/Profile, and mobile navigation.
+- [x] Create a compact desktop category mega menu from the canonical category taxonomy.
+- [x] Create an accessible mobile category drawer with main-category navigation only.
+- [x] Close mobile navigation after route selection and prevent background scrolling while open.
+- [x] Support Escape, focus restoration, and keyboard focus trapping in the mobile drawer.
 - [x] Create a reusable Footer with brand identity and useful navigation links.
 - [x] Create a consistent application shell layout for future pages.
 - [x] Create a strongly typed ProductCard with realistic sample item data.

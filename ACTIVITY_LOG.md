@@ -133,6 +133,39 @@
 - **Verified:** `git diff --check` completed successfully.
 - **Not yet verified:** Browser interaction tests and responsive visual comparison.
 
+## 15 December 2026 - Complete Navigation System
+
+### Desktop and mobile navigation
+
+- Replaced the previous compact navigation with a premium desktop marketplace navbar.
+- Added a compact desktop category mega menu using all eight main categories from the canonical taxonomy.
+- Added a mobile category drawer with Browse, List Your Item, account placeholder, Hyderabad location, and all eight main categories.
+- Added React Router `Link` and `NavLink` destinations for all internal navigation.
+- Added Escape handling, focus restoration, keyboard focus trapping, and background-scroll prevention to the mobile drawer.
+- Added click-outside and Escape handling to the desktop category menu.
+- Reused the shared category icon component across category cards and navigation.
+- Updated the Footer category destination to a canonical category slug.
+- Kept listing data, listing types, homepage composition, and page functionality unchanged.
+- **Verified:** `npm run build` completed successfully.
+- **Verified:** `npm run lint` completed successfully.
+- **Verified:** `git diff --check` completed successfully.
+- **Verified:** Direct Vite requests for `/browse`, `/list-item`, and all eight canonical category routes returned 200.
+- **Not yet verified:** Browser viewport, mouse, keyboard, focus, console, and visual behavior at 320px, 375px, 768px, and 1024px+.
+
+## 15 December 2026 - Main-Category Navigation Refinement
+
+### Category navigation
+
+- Removed subcategory names and subcategory links from the desktop category mega menu.
+- Removed subcategory names and nested lists from the mobile category drawer.
+- Kept all eight canonical main categories in a compact desktop grid and a clean mobile vertical list.
+- Preserved canonical category routes, Lucide icons, cream/forest/sage styling, and existing drawer accessibility behavior.
+- Kept subcategory definitions in the shared taxonomy for future Browse-page use.
+- **Verified:** `npm run build` completed successfully.
+- **Verified:** `npm run lint` completed successfully.
+- **Verified:** `git diff --check` completed successfully.
+- **Not yet verified:** Browser visual and interaction review at desktop and mobile widths.
+
 ## 15 December 2026 - Multi-page Routing Foundation
 
 ### Routing milestone 1

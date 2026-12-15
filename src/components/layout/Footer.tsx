@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 
 const footerLinks = [
   { label: 'Browse', to: '/browse' },
-  { label: 'Categories', to: '/categories/cameras' },
+  { label: 'Categories', to: '/categories/photography-electronics' },
   { label: 'List Your Item', to: '/list-item' },
 ] as const
 

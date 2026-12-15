@@ -1,17 +1,5 @@
-import {
-  Baby,
-  Camera,
-  CookingPot,
-  Dumbbell,
-  Hammer,
-  Luggage,
-  PartyPopper,
-  Projector,
-  Shirt,
-  TentTree,
-  type LucideIcon,
-} from 'lucide-react'
 import type { CategoryIconName } from '../types/marketplace'
+import { CategoryIcon } from './navigation/CategoryIcon'
 
 export interface CategoryCardProps {
   name: string
@@ -20,23 +8,6 @@ export interface CategoryCardProps {
   filterValue: string
   isSelected: boolean
   onSelect: (filterValue: string) => void
-}
-
-const iconMap: Record<CategoryIconName, LucideIcon> = {
-  camera: Camera,
-  shirt: Shirt,
-  'party-popper': PartyPopper,
-  hammer: Hammer,
-  dumbbell: Dumbbell,
-  luggage: Luggage,
-  baby: Baby,
-  projector: Projector,
-  tools: Hammer,
-  camping: TentTree,
-  events: PartyPopper,
-  kitchen: CookingPot,
-  sports: Dumbbell,
-  travel: Luggage,
 }
 
 const toneStyles = {
@@ -53,8 +24,6 @@ export function CategoryCard({
   isSelected,
   onSelect,
 }: CategoryCardProps) {
-  const Icon = iconMap[iconName]
-
   return (
     <button
       type="button"
@@ -68,8 +37,8 @@ export function CategoryCard({
       }`}
     >
       <span className="mx-auto inline-flex size-12 items-center justify-center">
-        <Icon
-          aria-hidden="true"
+        <CategoryIcon
+          iconName={iconName}
           strokeWidth={1.65}
           className="size-7 text-forest"
         />

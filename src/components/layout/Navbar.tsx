@@ -1,18 +1,19 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { MapPin, Menu, X } from 'lucide-react'
 import { Link, NavLink } from 'react-router-dom'
 import { cn } from '../../lib/cn'
+import { DesktopCategoryMenu } from '../navigation/DesktopCategoryMenu'
+import { MobileCategoryDrawer } from '../navigation/MobileCategoryDrawer'
 
 const navLinks = [
-  { label: 'Browse', to: '/browse' },
-  { label: 'Categories', to: '/categories/cameras' },
   { label: 'List Your Item', to: '/list-item' },
 ] as const
 
 export function Navbar() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false)
-
-  const closeMenu = () => setIsMenuOpen(false)
+  const [isCategoryMenuOpen, setIsCategoryMenuOpen] = useState(false)
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+  const categoryTriggerRef = useRef<HTMLButtonElement>(null)
+  const mobileTriggerRef = useRef<HTMLButtonElement>(null)
 
   return (
     <header className="sticky top-0 z-50 border-b border-forest/10 bg-cream/95 backdrop-blur">
@@ -26,6 +27,7 @@ export function Navbar() {
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-10">
         <Link
           to="/"
+          onClick={() => setIsCategoryMenuOpen(false)}
           aria-label="The Borrow Club, home"
           className="flex items-center gap-3"
         >
@@ -41,10 +43,61 @@ export function Navbar() {
           aria-label="Primary navigation"
           className="hidden items-center gap-6 lg:flex"
         >
+          <NavLink
+            to="/browse"
+            onClick={() => setIsCategoryMenuOpen(false)}
+            className={({ isActive }) =>
+              cn(
+                'text-sm font-medium transition-colors hover:text-forest',
+                isActive ? 'text-forest' : 'text-forest/75',
+              )
+            }
+          >
+            Browse
+          </NavLink>
+
+          <div
+            className="relative"
+            onBlur={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget)) {
+                setIsCategoryMenuOpen(false)
+              }
+            }}
+          >
+            <button
+              ref={categoryTriggerRef}
+              type="button"
+              aria-expanded={isCategoryMenuOpen}
+              aria-controls="desktop-category-menu"
+              aria-haspopup="true"
+              onClick={() =>
+                setIsCategoryMenuOpen((isOpen) => !isOpen)
+              }
+              className="inline-flex h-10 items-center gap-1 text-sm font-medium text-forest/75 transition-colors hover:text-forest"
+            >
+              Categories
+              <span
+                aria-hidden="true"
+                className={cn(
+                  'text-xs transition-transform',
+                  isCategoryMenuOpen && 'rotate-180',
+                )}
+              >
+                ↓
+              </span>
+            </button>
+            <DesktopCategoryMenu
+              isOpen={isCategoryMenuOpen}
+              onClose={() => setIsCategoryMenuOpen(false)}
+              triggerRef={categoryTriggerRef}
+            />
+          </div>
+
           {navLinks.map((link) => (
             <NavLink
               key={link.to}
               to={link.to}
+              onClick={() => setIsCategoryMenuOpen(false)}
               className={({ isActive }) =>
                 cn(
                   'text-sm font-medium transition-colors hover:text-forest',
@@ -79,14 +132,18 @@ export function Navbar() {
         </span>
 
         <button
+          ref={mobileTriggerRef}
           type="button"
-          aria-expanded={isMenuOpen}
+          aria-expanded={isMobileMenuOpen}
           aria-controls="mobile-navigation"
-          aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          onClick={() => setIsMenuOpen((open) => !open)}
+          aria-haspopup="dialog"
+          aria-label={
+            isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'
+          }
+          onClick={() => setIsMobileMenuOpen((open) => !open)}
           className="inline-flex size-11 items-center justify-center rounded-pill border border-forest/15 text-forest lg:hidden"
         >
-          {isMenuOpen ? (
+          {isMobileMenuOpen ? (
             <X aria-hidden="true" className="size-5" />
           ) : (
             <Menu aria-hidden="true" className="size-5" />
@@ -94,44 +151,11 @@ export function Navbar() {
         </button>
       </div>
 
-      <div
-        id="mobile-navigation"
-        className={cn(
-          'border-t border-forest/10 bg-cream px-5 py-5 lg:hidden',
-          isMenuOpen ? 'block' : 'hidden',
-        )}
-      >
-        <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
-          <span
-            aria-label="Marketplace location: Hyderabad"
-            className="flex items-center gap-2 px-3 py-3 text-sm font-medium text-forest/65"
-          >
-            <MapPin aria-hidden="true" className="size-4" />
-            Hyderabad
-          </span>
-          {navLinks.map((link) => (
-            <NavLink
-              key={link.to}
-              to={link.to}
-              onClick={closeMenu}
-              className={({ isActive }) =>
-                cn(
-                  'rounded-lg px-3 py-3 text-base font-medium text-forest hover:bg-forest/5',
-                  isActive && 'bg-forest/5',
-                )
-              }
-            >
-              {link.label}
-            </NavLink>
-          ))}
-          <span
-            aria-disabled="true"
-            className="mt-3 inline-flex h-11 items-center justify-center rounded-pill border border-forest/25 px-5 text-sm font-medium text-forest/70"
-          >
-            Login / Profile
-          </span>
-        </nav>
-      </div>
+      <MobileCategoryDrawer
+        isOpen={isMobileMenuOpen}
+        onClose={() => setIsMobileMenuOpen(false)}
+        triggerRef={mobileTriggerRef}
+      />
     </header>
   )
 }
