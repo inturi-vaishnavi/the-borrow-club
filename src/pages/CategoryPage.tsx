@@ -1,20 +1,14 @@
-import { useParams } from 'react-router-dom'
-import { PlaceholderPage } from './PlaceholderPage'
+import { Navigate, useParams } from 'react-router-dom'
+import { BrowseLayout } from '../components/browse/BrowseLayout'
+import { categories } from '../data/categories'
 
 export function CategoryPage() {
   const { slug } = useParams<{ slug: string }>()
-  const categoryName = slug
-    ? slug
-        .split('-')
-        .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-        .join(' ')
-    : 'Category'
+  const category = categories.find((item) => item.slug === slug)
 
-  return (
-    <PlaceholderPage
-      eyebrow="Category"
-      title={categoryName}
-      description="Category-specific rental listings will be available here in a future milestone."
-    />
-  )
+  if (!category) {
+    return <Navigate to="/browse" replace />
+  }
+
+  return <BrowseLayout category={category} />
 }

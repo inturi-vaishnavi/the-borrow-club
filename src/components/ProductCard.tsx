@@ -1,4 +1,5 @@
 import { MapPin } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import listingImageFallback from '../assets/listing-image-fallback.svg'
 import { categories } from '../data/categories'
 import type { MarketplaceListing } from '../types/marketplace'
@@ -11,13 +12,17 @@ const currencyFormatter = new Intl.NumberFormat('en-IN', {
   maximumFractionDigits: 0,
 })
 
-export function ProductCard(listing: MarketplaceListing) {
+interface ProductCardProps extends MarketplaceListing {
+  to?: string
+}
+
+export function ProductCard({ to, ...listing }: ProductCardProps) {
   const firstImage = listing.images[0]
   const categoryName =
     categories.find((category) => category.slug === listing.categorySlug)
       ?.name ?? listing.categorySlug
 
-  return (
+  const card = (
     <article aria-label={listing.title}>
       <Card className="h-full overflow-hidden bg-surface">
         <img
@@ -51,5 +56,13 @@ export function ProductCard(listing: MarketplaceListing) {
         </div>
       </Card>
     </article>
+  )
+
+  return to ? (
+    <Link to={to} className="block">
+      {card}
+    </Link>
+  ) : (
+    card
   )
 }
