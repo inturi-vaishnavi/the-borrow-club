@@ -266,3 +266,48 @@ This checklist is the master implementation plan for The Borrow Club. Every task
 - [ ] Complete a final security, privacy, accessibility, and quality review.
 
 **Acceptance criteria:** The deployment is reproducible from repository instructions, all documented claims are verified, and the README reflects actual implementation status.
+
+## Milestone 16: Trust & Safety Requirements and Incident Handling Design
+
+This is the documentation and product-architecture milestone requested as Milestone 7 in the product sequence. It is numbered 16 here to avoid renumbering the existing master checklist, where Milestone 7 already covers the rental booking workflow.
+
+### Specification handoff
+
+- [x] Document proposed low-, medium-, high-value, and restricted/high-risk rental eligibility without inventing monetary thresholds.
+- [x] Define verification states, proposed permitted actions, account-abuse considerations, recovery, privacy, and data minimization.
+- [x] Define high-value listing evidence and distinguish owner-provided claims from provider-confirmed or platform-reviewed facts.
+- [x] Specify future rental-agreement contents and risk-based deposit principles without promising recovery or compensation.
+- [x] Define two-sided handover and return evidence, access controls, and retention decisions.
+- [x] Specify incident states, role permissions, scenario handling, and the required non-return sequence.
+- [x] Define moderation, admin decisions, appeals, restrictions, and auditability requirements.
+- [x] Record insurance, payment-provider, legal, and privacy dependencies and pre-launch questions.
+- [x] Recommend future Supabase entities, relationships, RLS, and private evidence-storage requirements without implementing them.
+- [x] Record this documentation milestone in `ACTIVITY_LOG.md`.
+
+### Future implementation work — blocked on the decisions in `TRUST_AND_SAFETY.md`
+
+- [ ] Product, legal, and operations approve risk factors, category restrictions, tier policy, and any monetary thresholds.
+- [ ] Legal/privacy advisers approve identity-verification approach, agreement terms, deposit disclosures, evidence handling, and retention schedule.
+- [ ] Insurer confirms in writing whether the actual peer-to-peer rental model and relevant loss scenarios are covered; otherwise approve no-coverage disclosures.
+- [ ] Payment provider validates permitted charges, deposit holding/release, refunds, deductions, and payment-dispute handling.
+- [ ] Operations defines staffing, response targets, evidence requests, escalation contacts, account restrictions, and appeals.
+- [ ] Engineering completes a threat model, authorization design, RLS/storage policies, private evidence controls, and audit-log design.
+- [ ] Implement listing verification and tier gates before publishing or accepting high-risk listings.
+- [ ] Implement verified eligibility and explicit owner approval before any rental request can become a confirmed booking.
+- [ ] Implement agreement snapshots, two-sided handover/return records, incident/dispute workflows, and append-only decisions before enabling claims or deposits.
+- [ ] Test cross-account access denial, evidence privacy, decision history, recovery, and appeal behavior before launch.
+- [ ] Review all user-facing trust claims against implemented provider, insurer, policy, and operational capabilities.
+
+### Future milestone dependencies
+
+| Existing checklist milestone | Dependency on this specification |
+|---|---|
+| **Milestone 7: Rental Booking Workflow** | Must use explicit owner approval, risk-based eligibility, agreed terms, and truthful request/confirmation states. Do not launch high-risk booking until risk and verification policies are approved. |
+| **Milestone 8: Listing Creation and Management** | Listing states, ownership evidence, risk tier, review/approval, and restricted categories must be defined before public high-risk listing publication. |
+| **Milestone 9: User Dashboard** and **Milestone 10: Booking Management** | Must represent a single borrower/lender account and show only authorized verification, agreement, handover, incident, and booking information. |
+| **Milestone 11: LocalStorage and Data Management** | LocalStorage must not be treated as secure identity/evidence storage or as a substitute for server-enforced authorization, audit, or retention controls. |
+| **Milestone 12: Validation, Notifications and Error States** | Must include neutral overdue notices, response opportunities, evidence-request states, and clear non-confirmation/error outcomes; no automatic deposit forfeiture. |
+| **Milestone 14: Testing and Quality Assurance** | Must test role boundaries, unauthorized evidence access, state transitions, non-return handling, appeals, and audit history once those features exist. |
+| **Milestone 15: Deployment and Final Documentation** | Launch is gated on applicable legal/privacy review, insurer/provider decisions, operational readiness, and claims that match actual coverage and capabilities. |
+
+**Acceptance criteria:** The specification is reviewed by the product owner and appropriate legal, privacy, insurance, payment, security, and operations stakeholders. Its unresolved decisions are recorded before dependent workflows are enabled.

@@ -197,3 +197,19 @@
 - **Verified:** `npm run lint` completed successfully.
 - **Verified:** `git diff --check` completed successfully.
 - **Not yet verified:** Browser interaction tests and responsive visual comparison.
+
+## 16 December 2026 - Trust & Safety Requirements and Incident Handling Design
+
+### Documentation and product architecture
+
+- Created `TRUST_AND_SAFETY.md` as a proposed operational and technical specification; it does not represent an implemented workflow or legal/insurance determination.
+- Documented four risk tiers, explicitly leaving monetary thresholds and restricted-category policy for product, legal, and operations review.
+- Defined proposed verification states and action boundaries, high-value listing evidence, and the distinction between owner claims and verified/reviewed facts.
+- Specified future rental-agreement contents, transparent risk-based deposit principles, and two-sided handover/return evidence with privacy and access controls.
+- Documented incident states, role permissions, separate scenario handling, and an eight-step non-return workflow that does not automatically characterize an overdue item as theft.
+- Defined moderation, admin decision, appeal, account-restriction, and auditability requirements.
+- Recorded unresolved insurer, payment-provider, legal, privacy, operational, and product-owner questions. No protection, compensation, insurance coverage, or legal outcome is promised.
+- Added a future Supabase entity/RLS/storage handoff without implementing SQL, backend functionality, or frontend workflows.
+- Added Milestone 16 to `IMPLEMENTATION.md` to preserve existing checklist numbering; mapped future booking, listing, dashboard, storage, quality, and deployment work to this specification's decisions and launch gates.
+- **Verified:** Documentation changes were reviewed for scope and consistency; `git diff --check` completed successfully.
+- **Not implemented or verified:** Legal review, insurer/provider confirmation, operational policy approval, frontend workflows, Supabase/RLS, evidence storage, and incident handling.
