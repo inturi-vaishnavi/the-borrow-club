@@ -6,6 +6,7 @@ import {
   ShieldAlert,
 } from 'lucide-react'
 import { Link, useLocation, useParams } from 'react-router-dom'
+import { RentalRequestFlow } from '../components/booking/RentalRequestFlow'
 import { ProductCard } from '../components/ProductCard'
 import { Badge } from '../components/ui/Badge'
 import { Card } from '../components/ui/Card'
@@ -281,15 +282,7 @@ export function ItemDetailsPage() {
             </p>
           </div>
 
-          <Card className="mt-6 border-primary/15 p-5 shadow-none sm:p-6">
-            <p className="text-sm font-semibold text-primary">
-              Rental requests are coming in a later milestone.
-            </p>
-            <p className="mt-2 text-sm leading-6 text-muted-text">
-              You can review this listing, but requests, bookings and payments
-              are not available yet.
-            </p>
-          </Card>
+          <RentalRequestFlow listing={listing} />
         </section>
       </div>
 

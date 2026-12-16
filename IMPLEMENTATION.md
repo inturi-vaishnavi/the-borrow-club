@@ -122,21 +122,27 @@ This checklist is the master implementation plan for The Borrow Club. Every task
 
 **Acceptance criteria:** Every product detail view is deterministic, handles missing data safely, and exposes a valid path to booking.
 
-## Milestone 7: Rental Booking Workflow
+## Milestone 7 (product sequence Milestone 8): Rental Request and Approval Workflow
 
-- [ ] Define typed booking and booking-status models.
-- [ ] Create a booking form with start and end dates.
-- [ ] Validate required dates and enforce a valid date range.
-- [ ] Prevent booking dates that overlap existing unavailable periods.
-- [ ] Calculate rental duration and total price deterministically.
-- [ ] Display all fees and totals before confirmation.
-- [ ] Add confirmation and cancellation actions.
-- [ ] Persist successful bookings through the LocalStorage data layer.
-- [ ] Add booking success, validation, and failure notifications.
-- [ ] Prevent duplicate submissions while a booking is being created.
-- [ ] Add an empty or unavailable state for items that cannot be booked.
+The product request calls this Milestone 8. This master checklist retains its existing numbering to avoid shifting the later checklist milestones. This milestone currently implements local frontend demonstrations only; a request is never a confirmed booking.
 
-**Acceptance criteria:** A valid booking can be created, stored, and displayed; invalid ranges, overlaps, and duplicate submissions are rejected with clear feedback.
+- [x] Define typed rental request and request-status models for the frontend demo.
+- [x] Add an item-details request form with pickup and return dates.
+- [x] Validate required dates, reject past pickup dates, require return after pickup, and enforce each listing's minimum duration.
+- [ ] Check date selections against reliable availability data. Current sample listings have no usable availability calendar; the UI must not imply dates are available.
+- [x] Calculate rental duration with the return date excluded and calculate estimated rental cost deterministically.
+- [x] Display duration, daily price, estimated rental cost, and the separately stated deposit before submission.
+- [x] Require acknowledgement of listing terms and handover expectations before request submission.
+- [x] Create a stable-ID local demo request with Pending owner approval status; explicitly state no owner is contacted and no booking/payment occurs.
+- [x] Persist demo requests in this browser's LocalStorage and surface when browser persistence is unavailable.
+- [x] Add distinct renter-request and simulated owner-inbox sections to the single-profile model.
+- [x] Add simulated owner approve/decline and renter pending-cancel actions; prevent invalid status transitions.
+- [x] Add demo transitions for approved, active, returned, overdue, and disputed states without automatic return or fault decisions.
+- [ ] Implement a real backend request, owner identity/authorization, notifications, or booking confirmation.
+- [ ] Implement payment/deposit collection, cancellation/refund policy, or reliable booking availability.
+- [ ] Add a workflow test suite when a project test runner is introduced.
+
+**Acceptance criteria:** A valid request is saved only to the local browser and displayed as pending owner approval. It is not a real booking, is not sent to an owner, and does not trigger a payment or notification. Invalid dates and insufficient duration are rejected. The return date is exclusive when calculating rental days. The local demo owner view can approve/decline an explicitly illustrative incoming request; invalid transitions are blocked. Availability, backend identity/authorization, payment, and real notification behavior remain deferred.
 
 ## Milestone 8: Listing Creation and Management
 
@@ -269,7 +275,7 @@ This checklist is the master implementation plan for The Borrow Club. Every task
 
 ## Milestone 16: Trust & Safety Requirements and Incident Handling Design
 
-This is the documentation and product-architecture milestone requested as Milestone 7 in the product sequence. It is numbered 16 here to avoid renumbering the existing master checklist, where Milestone 7 already covers the rental booking workflow.
+This is the documentation and product-architecture milestone requested as Milestone 7 in the product sequence. It is numbered 16 here to avoid renumbering the existing master checklist, where Milestone 7 covers the rental workflow (called Milestone 8 in the later product request).
 
 ### Specification handoff
 
@@ -302,7 +308,7 @@ This is the documentation and product-architecture milestone requested as Milest
 
 | Existing checklist milestone | Dependency on this specification |
 |---|---|
-| **Milestone 7: Rental Booking Workflow** | Must use explicit owner approval, risk-based eligibility, agreed terms, and truthful request/confirmation states. Do not launch high-risk booking until risk and verification policies are approved. |
+| **Milestone 7 / product Milestone 8: Rental Request and Approval Workflow** | Must use explicit owner approval, risk-based eligibility, agreed terms, and truthful request/confirmation states. Do not launch high-risk booking until risk and verification policies are approved. |
 | **Milestone 8: Listing Creation and Management** | Listing states, ownership evidence, risk tier, review/approval, and restricted categories must be defined before public high-risk listing publication. |
 | **Milestone 9: User Dashboard** and **Milestone 10: Booking Management** | Must represent a single borrower/lender account and show only authorized verification, agreement, handover, incident, and booking information. |
 | **Milestone 11: LocalStorage and Data Management** | LocalStorage must not be treated as secure identity/evidence storage or as a substitute for server-enforced authorization, audit, or retention controls. |

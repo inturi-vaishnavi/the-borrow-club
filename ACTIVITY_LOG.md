@@ -213,3 +213,18 @@
 - Added Milestone 16 to `IMPLEMENTATION.md` to preserve existing checklist numbering; mapped future booking, listing, dashboard, storage, quality, and deployment work to this specification's decisions and launch gates.
 - **Verified:** Documentation changes were reviewed for scope and consistency; `git diff --check` completed successfully.
 - **Not implemented or verified:** Legal review, insurer/provider confirmation, operational policy approval, frontend workflows, Supabase/RLS, evidence storage, and incident handling.
+
+## 16 December 2026 - Rental Request and Approval Workflow (Product Milestone 8)
+
+### Frontend-only rental request demonstration
+
+- Added typed request and status contracts plus a LocalStorage-backed demo request store. This is browser-local sample data only; no request is sent to a person or server.
+- Added the item-details request form with pickup/return dates, validation, minimum-duration enforcement, and an estimated rental total. The return date is excluded from rental-day calculation.
+- Displayed daily rate, duration, estimated rental cost, and the stated deposit separately; added listing-term acknowledgement and handover expectations.
+- Added the exact pending-owner-approval confirmation and explicit no-server/no-payment/no-notification disclosures.
+- Extended the single demo profile with separate renter requests and a clearly disclosed simulated owner inbox. The owner inbox can create an illustrative incoming request from existing listing data and simulate approval/decline; renter-side pending requests can be cancelled.
+- Added guarded demo state transitions for active, returned, overdue, and disputed states. Overdue is not labelled theft, and disputes do not decide fault or resolve themselves.
+- Availability remains unconfirmed because the sample listings provide no usable calendar; no dates are represented as available or reserved. Backend owner identity/authorization, real request delivery, payments/deposits, and notifications remain unimplemented.
+- **Verified:** `npm run build`, `npm run lint`, and `git diff --check` completed successfully.
+- **Verified in browser:** Rental duration and total calculation, insufficient minimum-duration rejection, terms acknowledgement validation, pending-owner-approval confirmation, simulated owner approval/decline, renter cancellation, and request persistence after profile navigation/reload.
+- **Not yet verified:** Mobile/responsive visual review and later-dated active/overdue transitions.
