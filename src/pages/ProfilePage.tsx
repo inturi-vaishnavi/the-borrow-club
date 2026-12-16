@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { Pencil, UserRound } from 'lucide-react'
 import { BookingManagementSection } from '../components/booking/BookingManagementSection'
+import { DashboardSummarySection } from '../components/dashboard/DashboardSummarySection'
 import { MyListingsSection } from '../components/listings/MyListingsSection'
 import { Button } from '../components/ui/Button'
 import { Card } from '../components/ui/Card'
@@ -182,6 +183,8 @@ export function ProfilePage() {
               </form>
             </Card>
           )}
+
+          <DashboardSummarySection />
 
           <BookingManagementSection />
 

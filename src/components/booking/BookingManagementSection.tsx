@@ -3,7 +3,11 @@ import { RentalRequestCard } from './RentalRequestCard'
 import { Button } from '../ui/Button'
 import { Card } from '../ui/Card'
 import { useRentalRequests } from '../../hooks/useRentalRequests'
-import { useUserListings } from '../../hooks/useUserListings'
+import { useRentalRequestsStorageStatus } from '../../hooks/useRentalRequests'
+import {
+  useUserListings,
+  useUserListingsStorageStatus,
+} from '../../hooks/useUserListings'
 import {
   createOwnerExampleRequest,
   getLocalDateString,
@@ -97,9 +101,11 @@ function BookingViewTabs({
 
 export function BookingManagementSection() {
   const requests = useRentalRequests()
+  const requestStorageStatus = useRentalRequestsStorageStatus()
   const listings = useUserListings().filter(
     (record) => record.ownerId === DEMO_OWNER_ID,
   )
+  const listingStorageStatus = useUserListingsStorageStatus()
   const [renterView, setRenterView] = useState<BookingView>('upcoming')
   const [ownerView, setOwnerView] = useState<BookingView>('upcoming')
   const [selectedListingId, setSelectedListingId] = useState(
@@ -136,6 +142,36 @@ export function BookingManagementSection() {
     requestId: string,
     status: RentalRequestStatus,
   ) => {
+    if (requestStorageStatus !== 'ready') {
+      setStatusMessage(
+        'Saved request data is not fully readable. No changes were saved to avoid overwriting existing data.',
+      )
+      return
+    }
+
+    const request = requests.find((record) => record.id === requestId)
+    if (!request) {
+      setStatusMessage('That demo request is no longer available.')
+      return
+    }
+
+    const isOwnedExample =
+      request.source === 'owner-demo-example' &&
+      ownerListingIds.has(request.listingId)
+    const isOwnerDecision = status === 'approved' || status === 'declined'
+    let canManage = request.source === 'renter-submitted' || isOwnedExample
+    if (isOwnerDecision) canManage = isOwnedExample
+    if (status === 'cancelled') {
+      canManage = request.source === 'renter-submitted'
+    }
+
+    if (!canManage) {
+      setStatusMessage(
+        'This demo profile cannot change a request for another illustrative owner.',
+      )
+      return
+    }
+
     const result = transitionRentalRequest(requestId, status)
     if (!result) {
       setStatusMessage(
@@ -167,7 +203,13 @@ export function BookingManagementSection() {
   }
 
   const createOwnerExample = () => {
-    if (!selectedListing) return
+    if (
+      requestStorageStatus !== 'ready' ||
+      !selectedListing ||
+      selectedListing.status !== 'active'
+    ) {
+      return
+    }
     const result = createOwnerExampleRequest(selectedListing.listing)
     setStatusMessage(
       result.storedLocally
@@ -218,13 +260,19 @@ export function BookingManagementSection() {
                 key={request.id}
                 request={request}
                 perspective="renter"
+                canManageRequest={
+                  request.source === 'renter-submitted' &&
+                  requestStorageStatus === 'ready'
+                }
                 onTransition={transitionRequest}
               />
             ))}
           </div>
         ) : (
           <p className="mt-5 rounded-lg border border-dashed border-border p-5 text-sm leading-6 text-muted-text">
-            No {renterView} renter requests or bookings in this browser demo.
+            {requestStorageStatus === 'ready'
+              ? `No ${renterView} renter requests or bookings in this browser demo.`
+              : 'Saved renter request data could not be fully confirmed. This is not a confirmed empty history.'}
           </p>
         )}
       </Card>
@@ -265,11 +313,14 @@ export function BookingManagementSection() {
               disabled={
                 !selectedListing ||
                 selectedListing.status !== 'active' ||
-                hasPendingExample
+                hasPendingExample ||
+                requestStorageStatus !== 'ready'
               }
               onClick={createOwnerExample}
             >
-              {selectedListing?.status === 'paused'
+              {requestStorageStatus !== 'ready'
+                ? 'Request data unavailable'
+                : selectedListing?.status === 'paused'
                 ? 'Reactivate listing first'
                 : hasPendingExample
                   ? 'Pending example exists'
@@ -278,9 +329,9 @@ export function BookingManagementSection() {
           </div>
         ) : (
           <p className="mt-4 rounded-lg border border-dashed border-border p-5 text-sm leading-6 text-muted-text">
-            Create a local listing first to see the owner-side booking
-            management example. Existing sample listings belong to separate
-            illustrative owners.
+            {listingStorageStatus === 'ready'
+              ? 'Create a local listing first to see the owner-side booking management example. Existing sample listings belong to separate illustrative owners.'
+              : 'Saved listing data could not be fully confirmed. Owner actions are unavailable until the local listing data can be read safely.'}
           </p>
         )}
         {listings.length > 0 && (
@@ -297,14 +348,21 @@ export function BookingManagementSection() {
                     key={request.id}
                     request={request}
                     perspective="owner"
+                    canManageRequest={
+                      ownerListingIds.has(request.listingId) &&
+                      requestStorageStatus === 'ready' &&
+                      listingStorageStatus === 'ready'
+                    }
                     onTransition={transitionRequest}
                   />
                 ))}
               </div>
             ) : (
               <p className="mt-5 rounded-lg border border-dashed border-border p-5 text-sm leading-6 text-muted-text">
-                No {ownerView} owner requests or bookings for your demo
-                listings.
+                {requestStorageStatus === 'ready' &&
+                listingStorageStatus === 'ready'
+                  ? `No ${ownerView} owner requests or bookings for your demo listings.`
+                  : 'Saved owner request or listing data could not be fully confirmed. This is not a confirmed empty history.'}
               </p>
             )}
           </>
@@ -327,6 +385,7 @@ export function BookingManagementSection() {
                 key={request.id}
                 request={request}
                 perspective="owner"
+                canManageRequest={false}
                 onTransition={transitionRequest}
               />
             ))}

@@ -4,7 +4,10 @@ import { ProductCard } from '../ProductCard'
 import { Badge } from '../ui/Badge'
 import { Button } from '../ui/Button'
 import { Card } from '../ui/Card'
-import { useUserListings } from '../../hooks/useUserListings'
+import {
+  useUserListings,
+  useUserListingsStorageStatus,
+} from '../../hooks/useUserListings'
 import {
   DEMO_OWNER_ID,
   removeUserListing,
@@ -16,6 +19,7 @@ export function MyListingsSection() {
   const records = useUserListings().filter(
     (record) => record.ownerId === DEMO_OWNER_ID,
   )
+  const storageStatus = useUserListingsStorageStatus()
   const [statusMessage, setStatusMessage] = useState('')
 
   const handleStatusChange = (
@@ -126,6 +130,7 @@ export function MyListingsSection() {
                   <Button
                     variant="outline"
                     size="sm"
+                    disabled={storageStatus !== 'ready'}
                     onClick={() =>
                       handleStatusChange(
                         record.listing.id,
@@ -138,6 +143,7 @@ export function MyListingsSection() {
                   <Button
                     variant="outline"
                     size="sm"
+                    disabled={storageStatus !== 'ready'}
                     className="border-dusty-rose/50 text-dusty-rose hover:bg-dusty-rose/5"
                     onClick={() =>
                       handleDelete(record.listing.id, record.listing.title)
@@ -150,7 +156,7 @@ export function MyListingsSection() {
             </Card>
           ))}
         </div>
-      ) : (
+      ) : storageStatus === 'ready' ? (
         <Card className="mt-5 p-6 text-center sm:p-8">
           <h3 className="font-serif text-xl text-primary">
             No demo listings yet
@@ -164,6 +170,17 @@ export function MyListingsSection() {
           >
             Create your first listing
           </Link>
+        </Card>
+      ) : (
+        <Card className="mt-5 p-6 text-center sm:p-8">
+          <h3 className="font-serif text-xl text-primary">
+            Saved listings could not be confirmed
+          </h3>
+          <p className="mt-2 text-sm leading-6 text-muted-text">
+            This is not a confirmed empty listing state. Existing browser data
+            was left unchanged to avoid overwriting records that could not be
+            safely read.
+          </p>
         </Card>
       )}
       <p aria-live="polite" className="mt-4 min-h-6 text-sm text-muted-text">

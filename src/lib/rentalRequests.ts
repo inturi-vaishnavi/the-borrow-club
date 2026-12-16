@@ -5,6 +5,7 @@ import {
   type RentalRequestSource,
   type RentalRequestStatus,
 } from '../types/rentalRequest'
+import type { LocalDataStatus } from '../types/localData'
 
 const STORAGE_KEY = 'the-borrow-club-rental-requests-v1'
 const requestListeners = new Set<() => void>()
@@ -97,56 +98,94 @@ function isRentalRequest(value: unknown): value is RentalRequest {
   const validSource =
     candidate.source === 'renter-submitted' ||
     candidate.source === 'owner-demo-example'
+  const pickupDate = candidate.pickupDate
+  const returnDate = candidate.returnDate
+  const validPickupDate =
+    typeof pickupDate === 'string' && isValidDateString(pickupDate)
+  const validReturnDate =
+    typeof returnDate === 'string' && isValidDateString(returnDate)
+  const rentalDays =
+    validPickupDate && validReturnDate
+      ? calculateRentalDays(pickupDate, returnDate)
+      : null
 
   return (
     typeof candidate.id === 'string' &&
+    candidate.id.length > 0 &&
     validSource &&
     typeof candidate.listingId === 'string' &&
     typeof candidate.listingTitle === 'string' &&
     typeof candidate.renterDisplayName === 'string' &&
     typeof candidate.ownerDisplayName === 'string' &&
-    typeof candidate.pickupDate === 'string' &&
-    typeof candidate.returnDate === 'string' &&
+    validPickupDate &&
+    validReturnDate &&
     typeof candidate.rentalDays === 'number' &&
     Number.isInteger(candidate.rentalDays) &&
+    candidate.rentalDays === rentalDays &&
     typeof candidate.dailyPriceInr === 'number' &&
     Number.isFinite(candidate.dailyPriceInr) &&
+    candidate.dailyPriceInr > 0 &&
     typeof candidate.estimatedTotalInr === 'number' &&
     Number.isFinite(candidate.estimatedTotalInr) &&
+    candidate.estimatedTotalInr >= 0 &&
     typeof candidate.securityDepositInr === 'number' &&
     Number.isFinite(candidate.securityDepositInr) &&
+    candidate.securityDepositInr >= 0 &&
     isRentalRequestStatus(candidate.status) &&
     typeof candidate.createdAt === 'string' &&
     typeof candidate.updatedAt === 'string'
   )
 }
 
-function readStoredRequests(): RentalRequest[] {
-  if (typeof window === 'undefined') return []
+interface RentalRequestReadResult {
+  requests: RentalRequest[] | null
+  status: LocalDataStatus
+}
 
+function readStoredRequests(): RentalRequestReadResult {
+  if (typeof window === 'undefined') {
+    return { requests: null, status: 'unavailable' }
+  }
+
+  let stored: string | null
   try {
-    const stored = window.localStorage.getItem(STORAGE_KEY)
-    if (!stored) return []
+    stored = window.localStorage.getItem(STORAGE_KEY)
+  } catch (error) {
+    console.warn('Unable to read saved rental demo data.', error)
+    return { requests: null, status: 'unavailable' }
+  }
 
-    const parsed: unknown = JSON.parse(stored)
-    if (
-      Array.isArray(parsed) &&
-      parsed.every((request) => isRentalRequest(request))
-    ) {
-      return parsed
-    }
+  if (stored === null) return { requests: [], status: 'ready' }
 
+  let parsed: unknown
+  try {
+    parsed = JSON.parse(stored)
+  } catch (error) {
+    console.warn('Saved rental demo data is malformed.', error)
+    return { requests: null, status: 'malformed' }
+  }
+
+  if (!Array.isArray(parsed)) {
     console.warn(
       'Saved rental demo data has an unexpected format; ignoring it.',
     )
-  } catch (error) {
-    console.warn('Unable to read saved rental demo data.', error)
+    return { requests: null, status: 'malformed' }
   }
 
-  return []
+  const validRequests = parsed.filter(isRentalRequest)
+  if (validRequests.length !== parsed.length) {
+    console.warn(
+      'Some saved rental requests were malformed and have been ignored.',
+    )
+    return { requests: validRequests, status: 'malformed' }
+  }
+
+  return { requests: validRequests, status: 'ready' }
 }
 
-let currentRequests = readStoredRequests()
+const initialRead = readStoredRequests()
+let currentRequests = initialRead.requests ?? []
+let storageStatus = initialRead.status
 
 function notifyListeners() {
   requestListeners.forEach((listener) => listener())
@@ -156,7 +195,9 @@ function subscribeToRequests(listener: () => void) {
   requestListeners.add(listener)
   const handleStorage = (event: StorageEvent) => {
     if (event.key === STORAGE_KEY || event.key === null) {
-      currentRequests = readStoredRequests()
+      const result = readStoredRequests()
+      if (result.requests !== null) currentRequests = result.requests
+      storageStatus = result.status
       notifyListeners()
     }
   }
@@ -172,15 +213,22 @@ export function getRentalRequestsSnapshot() {
   return currentRequests
 }
 
+export function getRentalRequestsStorageStatus() {
+  return storageStatus
+}
+
 function saveRequests(requests: RentalRequest[]): boolean {
   currentRequests = requests
   let storedLocally = false
 
-  try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(requests))
-    storedLocally = true
-  } catch (error) {
-    console.warn('Unable to save rental demo data in this browser.', error)
+  if (storageStatus === 'ready') {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(requests))
+      storedLocally = true
+    } catch (error) {
+      console.warn('Unable to save rental demo data in this browser.', error)
+      storageStatus = 'unavailable'
+    }
   }
 
   notifyListeners()

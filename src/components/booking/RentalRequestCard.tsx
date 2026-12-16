@@ -31,6 +31,7 @@ const statusLabels: Record<RentalRequestStatus, string> = {
 interface RentalRequestCardProps {
   request: RentalRequest
   perspective: 'renter' | 'owner'
+  canManageRequest: boolean
   onTransition: (
     requestId: string,
     status: RentalRequestStatus,
@@ -48,9 +49,17 @@ function formatDate(dateString: string) {
 export function RentalRequestCard({
   request,
   perspective,
+  canManageRequest,
   onTransition,
 }: RentalRequestCardProps) {
   const isOwnerExample = request.source === 'owner-demo-example'
+  const canManageAsOwner =
+    canManageRequest && perspective === 'owner' && isOwnerExample
+  const canManageAsRenter =
+    canManageRequest &&
+    perspective === 'renter' &&
+    request.source === 'renter-submitted'
+  const canManageStatus = canManageAsOwner || canManageAsRenter
   const isPending = request.status === 'pending-owner-approval'
   const today = getLocalDateString()
   const canStart = canTransitionRentalRequest(request, 'active', today)
@@ -153,7 +162,7 @@ export function RentalRequestCard({
       </p>
 
       <div className="mt-5 flex flex-wrap gap-2">
-        {perspective === 'owner' && isOwnerExample && isPending && (
+        {canManageAsOwner && isPending && (
           <>
             <Button
               size="sm"
@@ -173,7 +182,7 @@ export function RentalRequestCard({
           </>
         )}
 
-        {perspective === 'renter' && !isOwnerExample && isPending && (
+        {canManageAsRenter && isPending && (
           <Button
             size="sm"
             variant="outline"
@@ -188,7 +197,7 @@ export function RentalRequestCard({
           </Button>
         )}
 
-        {request.status === 'approved' && canStart && (
+        {canManageStatus && request.status === 'approved' && canStart && (
           <Button
             size="sm"
             onClick={() => onTransition(request.id, 'active')}
@@ -197,7 +206,7 @@ export function RentalRequestCard({
           </Button>
         )}
 
-        {request.status === 'active' && canFlagOverdue && (
+        {canManageStatus && request.status === 'active' && canFlagOverdue && (
           <Button
             size="sm"
             variant="outline"
@@ -207,7 +216,8 @@ export function RentalRequestCard({
           </Button>
         )}
 
-        {(request.status === 'active' || request.status === 'overdue') && (
+        {canManageStatus &&
+          (request.status === 'active' || request.status === 'overdue') && (
           <Button
             size="sm"
             variant="secondary"
@@ -217,7 +227,7 @@ export function RentalRequestCard({
           </Button>
         )}
 
-        {canRecordDispute && (
+        {canManageStatus && canRecordDispute && (
           <Button
             size="sm"
             variant="outline"
@@ -228,12 +238,12 @@ export function RentalRequestCard({
         )}
       </div>
 
-      {request.status === 'approved' && !canStart && (
+      {canManageStatus && request.status === 'approved' && !canStart && (
         <p className="mt-3 text-xs text-muted-text">
           The demo rental can be marked active once its pickup date begins.
         </p>
       )}
-      {request.status === 'active' && !canFlagOverdue && (
+      {canManageStatus && request.status === 'active' && !canFlagOverdue && (
         <p className="mt-3 text-xs text-muted-text">
           It can be flagged overdue only after the requested return date passes.
         </p>

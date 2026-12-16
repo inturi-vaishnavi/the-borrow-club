@@ -164,17 +164,17 @@ The checklist keeps its established numbering; this is the listing-creation mile
 
 ## Milestone 9: User Dashboard
 
-- [ ] Define the MVP user/profile state.
-- [ ] Create a dashboard layout with renter and owner sections.
-- [ ] Display summary counts for listings and bookings.
-- [ ] Add navigation to listing management.
-- [ ] Add navigation to booking management.
-- [ ] Add recent activity or upcoming bookings using real stored data.
-- [ ] Add empty states for users with no listings or bookings.
-- [ ] Ensure dashboard actions are role-appropriate.
-- [ ] Verify dashboard behavior after storage is cleared or malformed.
+- [x] Define the MVP single-account demo profile state; one profile can borrow and lend.
+- [x] Create a dashboard layout with renter and owner sections.
+- [x] Display dynamic counts for the profile's active listings, pending renter requests, upcoming approved rentals, and returned rentals.
+- [x] Add navigation to listing management.
+- [x] Add navigation to booking management.
+- [x] Display renter requests and owner-side examples from browser-local request data, keeping illustrative examples separate from renter activity.
+- [x] Add empty states for users with no listings or requests.
+- [x] Ensure renter and owner actions are limited to the appropriate local request source and listing ownership records.
+- [x] Verify dashboard behavior after storage is cleared, malformed, partially malformed, and inaccessible.
 
-**Acceptance criteria:** Dashboard values derive from stored domain data and no placeholder counts or actions remain.
+**Acceptance criteria:** Dashboard summary values derive from browser-local domain records. Illustrative examples are clearly separated and excluded from renter counts/history; simulated actions are labeled and role-gated. No static placeholder metrics or actions are represented as real account activity.
 
 ## Milestone 10: Booking Management
 
@@ -191,7 +191,7 @@ The checklist keeps its established numbering; this is the listing-creation mile
 
 **Acceptance criteria:** Renter and owner views present the same browser-local request record with transparent demo status, dates, listing and cost context. Invalid transitions are blocked, and pending renter cancellation requires confirmation. These demonstrations do not contact another user, confirm a real booking, collect money, send notifications, or establish listing availability. Availability synchronization remains deferred until a reliable booking-backed availability model exists.
 
-**Checklist note:** Milestone 9: User Dashboard remains unchecked above, despite the prior request describing Milestones 1–9 as implemented. This task did not verify every Milestone 9 acceptance criterion or change its status; resolve that checklist discrepancy separately.
+**Checklist note:** Milestone 9 was completed and browser-verified after the follow-up dashboard audit on 16 December 2026.
 
 ## Milestone 11: LocalStorage and Data Management
 

@@ -267,4 +267,19 @@
 ### Scope and checklist notes
 
 - Updated Milestone 10's checklist to reflect the implemented browser-local management behavior, while leaving reliable availability updates unchecked and documenting the missing data model.
-- Recorded the existing checklist discrepancy: Milestone 9: User Dashboard remains unchecked in `IMPLEMENTATION.md`, although the previous request described Milestones 1–9 as implemented. This work did not retroactively mark it complete.
+- At the time of this entry, recorded the checklist discrepancy that Milestone 9: User Dashboard remained unchecked in `IMPLEMENTATION.md`, although the previous request described Milestones 1–9 as implemented. The follow-up dashboard work below later completed and verified that milestone.
+
+## 16 December 2026 - User Dashboard Completion (Milestone 9)
+
+### Browser-local dashboard and activity integrity
+
+- Added four live summary counts from the existing LocalStorage-backed domain records: active listings belonging to the current demo owner, pending renter-submitted requests, upcoming approved renter-submitted rentals, and returned renter-submitted rentals.
+- Kept illustrative owner-request examples separate from renter history and excluded them from all dashboard counts.
+- Added in-page navigation from summary cards to My Listings and Booking Management.
+- Limited renter actions to renter-submitted requests. Owner approval, decline, and other owner-side state actions are available only for illustrative requests tied to listings present in the current demo profile's existing owned-listing records. Examples for other sample owners are read-only.
+- Kept the existing localStorage keys and request/listing records. Invalid records are reported; valid records in partially malformed arrays remain visible. Dashboard mutations are blocked when saved data cannot be read safely, preventing writes from replacing unreadable records. Storage read/write issues show a visible status message, and counts display as unavailable rather than misleading zeroes.
+- **Verified in browser:** Existing data produced 1 active listing and 1 pending renter request, while approved/declined owner examples did not affect counts. A simulated approval on the demo profile's own listing left renter counts unchanged. Confirmed renter cancellation reduced the pending count from 1 to 0.
+- **Verified in browser:** A pending illustrative request for an unowned sample listing exposed no owner actions. An empty-storage origin showed zero counts and the appropriate empty states. Malformed JSON and partially malformed arrays displayed warnings; valid records remained visible where parseable, persistent controls were disabled, and the original stored values remained unchanged after the smoke test. A simulated `SecurityError` on LocalStorage reads displayed unavailable-state messages and dashes instead of false empty counts.
+- Restored the original browser LocalStorage values after temporary browser tests. No test harness, test data, extra storage key, dependency, or test-only source change was retained.
+- **Verified:** `npm run build`, `npm run lint`, and `git diff --check` completed successfully.
+- **Not implemented:** Server-backed identity/authorization, remote persistence, real owner notifications, payment, or confirmed bookings. This milestone remains a clearly labeled local frontend demonstration.

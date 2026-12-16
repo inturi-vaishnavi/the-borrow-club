@@ -7,6 +7,7 @@ import {
   type ListingOwner,
   type MarketplaceListing,
 } from '../types/marketplace'
+import type { LocalDataStatus } from '../types/localData'
 
 const STORAGE_KEY = 'the-borrow-club-user-listings-v1'
 export const DEMO_OWNER_ID = 'demo-profile-aarav-sharma'
@@ -146,33 +147,53 @@ function isUserListingRecord(value: unknown): value is UserListingRecord {
   )
 }
 
-function readRecords(): UserListingRecord[] {
-  if (typeof window === 'undefined') return emptyRecords
-
-  try {
-    const stored = window.localStorage.getItem(STORAGE_KEY)
-    if (!stored) return emptyRecords
-
-    const parsed: unknown = JSON.parse(stored)
-    if (Array.isArray(parsed)) {
-      const validRecords = parsed.filter(isUserListingRecord)
-      if (validRecords.length !== parsed.length) {
-        console.warn(
-          'Some saved listing demo records were malformed and have been ignored.',
-        )
-      }
-      return validRecords
-    }
-
-    console.warn('Saved listing demo data has an unexpected format.')
-  } catch (error) {
-    console.warn('Unable to read saved listing demo data.', error)
-  }
-
-  return emptyRecords
+interface UserListingReadResult {
+  records: UserListingRecord[] | null
+  status: LocalDataStatus
 }
 
-let currentRecords = readRecords()
+function readRecords(): UserListingReadResult {
+  if (typeof window === 'undefined') {
+    return { records: null, status: 'unavailable' }
+  }
+
+  let stored: string | null
+  try {
+    stored = window.localStorage.getItem(STORAGE_KEY)
+  } catch (error) {
+    console.warn('Unable to read saved listing demo data.', error)
+    return { records: null, status: 'unavailable' }
+  }
+
+  if (stored === null) return { records: emptyRecords, status: 'ready' }
+
+  let parsed: unknown
+  try {
+    parsed = JSON.parse(stored)
+  } catch (error) {
+    console.warn('Saved listing demo data is malformed.', error)
+    return { records: null, status: 'malformed' }
+  }
+
+  if (!Array.isArray(parsed)) {
+    console.warn('Saved listing demo data has an unexpected format.')
+    return { records: null, status: 'malformed' }
+  }
+
+  const validRecords = parsed.filter(isUserListingRecord)
+  if (validRecords.length !== parsed.length) {
+    console.warn(
+      'Some saved listing demo records were malformed and have been ignored.',
+    )
+    return { records: validRecords, status: 'malformed' }
+  }
+
+  return { records: validRecords, status: 'ready' }
+}
+
+const initialRead = readRecords()
+let currentRecords = initialRead.records ?? emptyRecords
+let storageStatus = initialRead.status
 
 function notifyListeners() {
   listeners.forEach((listener) => listener())
@@ -182,7 +203,9 @@ export function subscribeToUserListings(listener: () => void) {
   listeners.add(listener)
   const handleStorage = (event: StorageEvent) => {
     if (event.key === STORAGE_KEY || event.key === null) {
-      currentRecords = readRecords()
+      const result = readRecords()
+      if (result.records !== null) currentRecords = result.records
+      storageStatus = result.status
       notifyListeners()
     }
   }
@@ -198,11 +221,19 @@ export function getUserListingsSnapshot() {
   return currentRecords
 }
 
+export function getUserListingsStorageStatus() {
+  return storageStatus
+}
+
 function saveRecords(records: UserListingRecord[]): boolean {
+  if (storageStatus !== 'ready') return false
+
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(records))
   } catch (error) {
     console.warn('Unable to save listing demo data in this browser.', error)
+    storageStatus = 'unavailable'
+    notifyListeners()
     return false
   }
 
