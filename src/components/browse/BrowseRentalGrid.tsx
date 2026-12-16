@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import type { MarketplaceListing } from '../../types/marketplace'
 import { ProductCard } from '../ProductCard'
 
@@ -11,6 +11,8 @@ export function BrowseRentalGrid({
   listings,
   onClearFilters,
 }: BrowseRentalGridProps) {
+  const location = useLocation()
+
   if (listings.length === 0) {
     return (
       <div className="border-y border-border py-12 text-center">
@@ -46,7 +48,8 @@ export function BrowseRentalGrid({
         <ProductCard
           key={listing.id}
           {...listing}
-          to={`/item/${listing.id}`}
+          to={`/item/${listing.id}${location.search}`}
+          state={{ from: `${location.pathname}${location.search}` }}
         />
       ))}
     </div>

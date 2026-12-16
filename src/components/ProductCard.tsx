@@ -14,9 +14,10 @@ const currencyFormatter = new Intl.NumberFormat('en-IN', {
 
 interface ProductCardProps extends MarketplaceListing {
   to?: string
+  state?: { from: string }
 }
 
-export function ProductCard({ to, ...listing }: ProductCardProps) {
+export function ProductCard({ to, state, ...listing }: ProductCardProps) {
   const firstImage = listing.images[0]
   const categoryName =
     categories.find((category) => category.slug === listing.categorySlug)
@@ -59,7 +60,7 @@ export function ProductCard({ to, ...listing }: ProductCardProps) {
   )
 
   return to ? (
-    <Link to={to} className="block">
+    <Link to={to} state={state} className="block">
       {card}
     </Link>
   ) : (
