@@ -1,4 +1,11 @@
-export type ListingCondition = 'New' | 'Like new' | 'Good' | 'Fair'
+export const listingConditionOptions = [
+  'New',
+  'Like new',
+  'Good',
+  'Fair',
+] as const
+
+export type ListingCondition = (typeof listingConditionOptions)[number]
 
 export type CategoryIconName =
   | 'camera'
