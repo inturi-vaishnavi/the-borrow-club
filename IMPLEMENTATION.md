@@ -178,18 +178,20 @@ The checklist keeps its established numbering; this is the listing-creation mile
 
 ## Milestone 10: Booking Management
 
-- [ ] Create renter booking history and upcoming-booking views.
-- [ ] Create owner booking-request and booking-management views.
-- [ ] Display booking status, dates, item, price, and participant context.
-- [ ] Support status transitions defined by the MVP workflow.
-- [ ] Prevent invalid status transitions.
-- [ ] Add cancellation behavior with clear confirmation.
-- [ ] Update availability after a booking status change where applicable.
-- [ ] Add filters for active, past, and cancelled bookings.
-- [ ] Add empty states for each booking category.
-- [ ] Verify booking updates persist after page reload.
+- [x] Create renter booking history and upcoming-request views using browser-local demo requests.
+- [x] Create owner request and booking-management views, clearly separated from renter activity.
+- [x] Display request status, dates, item, estimated price, deposit, and participant context.
+- [x] Support the existing demo workflow's owner approval/decline, renter cancellation, and eligible rental status actions.
+- [x] Prevent invalid status transitions through the existing rental-request transition rules.
+- [x] Require confirmation before cancelling a pending renter request.
+- [ ] Update availability after a booking status change where applicable. No booking-backed availability model exists; approval does not reserve dates or establish availability.
+- [x] Add filters for upcoming, active, past, and cancelled requests/bookings.
+- [x] Add empty states for booking categories.
+- [x] Verify browser-local request updates persist after navigating to a fresh page.
 
-**Acceptance criteria:** Booking statuses and availability remain consistent across renter, owner, and marketplace views.
+**Acceptance criteria:** Renter and owner views present the same browser-local request record with transparent demo status, dates, listing and cost context. Invalid transitions are blocked, and pending renter cancellation requires confirmation. These demonstrations do not contact another user, confirm a real booking, collect money, send notifications, or establish listing availability. Availability synchronization remains deferred until a reliable booking-backed availability model exists.
+
+**Checklist note:** Milestone 9: User Dashboard remains unchecked above, despite the prior request describing Milestones 1–9 as implemented. This task did not verify every Milestone 9 acceptance criterion or change its status; resolve that checklist discrepancy separately.
 
 ## Milestone 11: LocalStorage and Data Management
 
@@ -224,6 +226,7 @@ The checklist keeps its established numbering; this is the listing-creation mile
 
 ## Milestone 13: Responsive Design and Accessibility
 
+- [x] Add a development-only desktop/mobile preview shell that changes the embedded application's actual viewport width (1440px desktop / 390px mobile); exclude its controls from production builds.
 - [ ] Define mobile, tablet, and desktop breakpoints.
 - [ ] Verify all primary pages at narrow, standard, and wide widths.
 - [ ] Ensure no horizontal overflow or clipped controls.

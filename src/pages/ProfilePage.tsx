@@ -1,17 +1,10 @@
 import { useState, type FormEvent } from 'react'
 import { Pencil, UserRound } from 'lucide-react'
-import { RentalRequestCard } from '../components/booking/RentalRequestCard'
+import { BookingManagementSection } from '../components/booking/BookingManagementSection'
 import { MyListingsSection } from '../components/listings/MyListingsSection'
 import { Button } from '../components/ui/Button'
 import { Card } from '../components/ui/Card'
-import { featuredRentals } from '../data/marketplace'
 import { DEMO_PROFILE } from '../data/demoProfile'
-import { useRentalRequests } from '../hooks/useRentalRequests'
-import {
-  createOwnerExampleRequest,
-  transitionRentalRequest,
-} from '../lib/rentalRequests'
-import type { RentalRequestStatus } from '../types/rentalRequest'
 
 interface DemoProfile {
   name: string
@@ -28,25 +21,6 @@ export function ProfilePage() {
   const [draft, setDraft] = useState(initialProfile)
   const [isEditing, setIsEditing] = useState(false)
   const [statusMessage, setStatusMessage] = useState('')
-  const [rentalStatusMessage, setRentalStatusMessage] = useState('')
-  const [selectedOwnerListingId, setSelectedOwnerListingId] = useState(
-    featuredRentals[0]?.id ?? '',
-  )
-  const rentalRequests = useRentalRequests()
-  const renterRequests = rentalRequests.filter(
-    (request) => request.source === 'renter-submitted',
-  )
-  const ownerExampleRequests = rentalRequests.filter(
-    (request) => request.source === 'owner-demo-example',
-  )
-  const selectedOwnerListing = featuredRentals.find(
-    (listing) => listing.id === selectedOwnerListingId,
-  )
-  const hasPendingOwnerExample = ownerExampleRequests.some(
-    (request) =>
-      request.listingId === selectedOwnerListingId &&
-      request.status === 'pending-owner-approval',
-  )
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -61,52 +35,6 @@ export function ProfilePage() {
     setDraft(profile)
     setIsEditing(false)
     setStatusMessage('')
-  }
-
-  const handleRequestTransition = (
-    requestId: string,
-    nextStatus: RentalRequestStatus,
-  ) => {
-    const result = transitionRentalRequest(requestId, nextStatus)
-
-    if (!result) {
-      setRentalStatusMessage(
-        'That status change is not available for this demo request.',
-      )
-      return
-    }
-
-    const statusLabel =
-      nextStatus === 'approved'
-        ? 'Simulated owner approval recorded.'
-        : nextStatus === 'declined'
-          ? 'Simulated decline recorded.'
-          : nextStatus === 'cancelled'
-            ? 'Demo request cancelled.'
-            : nextStatus === 'active'
-              ? 'Demo rental marked active.'
-              : nextStatus === 'returned'
-                ? 'Demo rental marked returned.'
-                : nextStatus === 'overdue'
-                  ? 'Demo request flagged overdue; this is not a finding of theft or fault.'
-                  : 'Demo dispute recorded without deciding fault.'
-
-    setRentalStatusMessage(
-      result.storedLocally
-        ? `${statusLabel} Saved only in this browser; no person was notified.`
-        : `${statusLabel} Available only for this page session because browser storage failed.`,
-    )
-  }
-
-  const handleCreateOwnerExample = () => {
-    if (!selectedOwnerListing) return
-
-    const result = createOwnerExampleRequest(selectedOwnerListing)
-    setRentalStatusMessage(
-      result.storedLocally
-        ? 'Illustrative owner-inbox request created locally. It is not a real renter request and is not saved to a server.'
-        : 'Illustrative request created for this page session only; browser storage was unavailable.',
-    )
   }
 
   const initials = profile.name
@@ -255,110 +183,7 @@ export function ProfilePage() {
             </Card>
           )}
 
-          <section aria-labelledby="rental-activity-heading">
-            <h2
-              id="rental-activity-heading"
-              className="font-serif text-2xl text-primary"
-            >
-              Rental activity
-            </h2>
-            <p className="mt-2 text-sm leading-6 text-muted-text">
-              This single demo profile can appear in both renter and owner
-              views. These local examples are not real bookings or account
-              records.
-            </p>
-
-            <Card className="mt-5 p-6 sm:p-8">
-              <h3 className="font-serif text-xl text-primary">
-                Requests I made <span className="font-sans text-sm">(renter)</span>
-              </h3>
-              {renterRequests.length > 0 ? (
-                <div className="mt-5 space-y-4">
-                  {renterRequests.map((request) => (
-                    <RentalRequestCard
-                      key={request.id}
-                      request={request}
-                      perspective="renter"
-                      onTransition={handleRequestTransition}
-                    />
-                  ))}
-                </div>
-              ) : (
-                <p className="mt-3 text-sm leading-6 text-muted-text">
-                  No demo requests yet. A request submitted from an item page
-                  will appear here as pending owner approval.
-                </p>
-              )}
-            </Card>
-
-            <Card className="mt-5 p-6 sm:p-8">
-              <h3 className="font-serif text-xl text-primary">
-                Requests for my listings{' '}
-                <span className="font-sans text-sm">(owner)</span>
-              </h3>
-              <p className="mt-3 text-sm leading-6 text-muted-text">
-                This illustrative inbox is separate from requests for locally
-                created listings. Create a clearly labelled sample request to
-                exercise simulated owner approval or decline; this does not
-                assert that the profile owns the sample listing.
-              </p>
-              <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-end">
-                <label
-                  htmlFor="owner-demo-listing"
-                  className="flex-1 text-sm font-semibold text-primary"
-                >
-                  Sample listing for this owner-side scenario
-                  <select
-                    id="owner-demo-listing"
-                    value={selectedOwnerListingId}
-                    onChange={(event) =>
-                      setSelectedOwnerListingId(event.target.value)
-                    }
-                    className="mt-2 min-h-11 w-full rounded-lg border border-border bg-background px-3 text-sm font-normal text-text outline-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/20"
-                  >
-                    {featuredRentals.map((listing) => (
-                      <option key={listing.id} value={listing.id}>
-                        {listing.title}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                <Button
-                  type="button"
-                  variant="outline"
-                  disabled={!selectedOwnerListing || hasPendingOwnerExample}
-                  onClick={handleCreateOwnerExample}
-                >
-                  {hasPendingOwnerExample
-                    ? 'Pending example exists'
-                    : 'Create sample incoming request'}
-                </Button>
-              </div>
-
-              {ownerExampleRequests.length > 0 ? (
-                <div className="mt-5 space-y-4">
-                  {ownerExampleRequests.map((request) => (
-                    <RentalRequestCard
-                      key={request.id}
-                      request={request}
-                      perspective="owner"
-                      onTransition={handleRequestTransition}
-                    />
-                  ))}
-                </div>
-              ) : (
-                <p className="mt-4 text-sm leading-6 text-muted-text">
-                  No incoming owner-side examples have been created.
-                </p>
-              )}
-            </Card>
-            <p
-              aria-live="polite"
-              className="mt-4 min-h-6 text-sm text-muted-text"
-            >
-              {rentalStatusMessage}
-            </p>
-          </section>
+          <BookingManagementSection />
 
           <MyListingsSection />
 

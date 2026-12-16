@@ -127,8 +127,8 @@ export function RentalRequestCard({
 
       {request.source === 'owner-demo-example' && (
         <p className="mt-4 rounded-lg bg-powder-blue/25 p-3 text-xs leading-5 text-muted-text">
-          Illustrative incoming request only. The sample listing owner is not
-          linked to the demo profile; these dates do not confirm availability.
+          Illustrative incoming request and renter placeholder only. This is
+          not a real renter request; these dates do not confirm availability.
         </p>
       )}
       {request.status === 'overdue' && (
@@ -177,7 +177,12 @@ export function RentalRequestCard({
           <Button
             size="sm"
             variant="outline"
-            onClick={() => onTransition(request.id, 'cancelled')}
+            onClick={() => {
+              const confirmed = window.confirm(
+                'Cancel this pending demo request? This only changes browser-local demo data; no owner will be notified.',
+              )
+              if (confirmed) onTransition(request.id, 'cancelled')
+            }}
           >
             Cancel pending request (demo)
           </Button>

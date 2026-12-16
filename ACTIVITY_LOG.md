@@ -241,3 +241,30 @@
 - **Verified in browser:** Invalid empty-form feedback; local photo selection and preview; listing preview and local save; Item Details, Browse, and canonical category integration; editing while preserving the listing ID; pause/reactivate behavior; paused-item request boundary; and confirmed local deletion.
 - **Not yet verified:** Responsive/mobile visual and keyboard review, a full browser reload check for stored listing photos, malformed-storage and quota-failure behavior, and automated tests (no test runner is configured).
 - **Verified:** `npm run build`, `npm run lint`, and `git diff --check` completed successfully.
+
+## 16 December 2026 - Booking Management and Developer Responsive Preview (Milestone 10)
+
+### Browser-local booking management
+
+- Added separate renter and owner booking-management sections to the illustrative Profile page, reusing the existing rental-request types, LocalStorage service, listing data, and guarded status transitions.
+- Added upcoming, active, past, and cancelled filters; booking/request details; and empty states. Owner-side illustrative requests remain clearly identified as simulated and are limited to the current demo profile's listings.
+- Added a confirmation step for cancelling pending renter requests. Declining the confirmation leaves the request unchanged.
+- Kept rental request and approval actions browser-local. No owner/renter is contacted, no real booking is confirmed, and no payment, deposit collection, notification, insurance, or recovery is claimed.
+- Availability updates remain deferred: the project has no reliable booking-backed availability model, and approval must not be presented as a reservation.
+- **Verified in browser:** Renter and owner sections render with separate roles; an owner-side illustrative request was approved and its state persisted when opening a fresh page; the cancellation confirmation appeared and declining it left the renter request pending. The existing renter/owner examples, listing details, prices, and deposits remained visible.
+- **Not yet verified:** Full manual coverage of every status/filter combination, including active, returned, overdue, disputed and cancelled views; storage recovery from malformed/unavailable storage; automated tests (no test runner is configured).
+
+### Development-only responsive preview
+
+- Added a separate top-level preview shell with an iframe running the normal routed application, avoiding recursive embedding.
+- Added accessible desktop (1440px) and mobile (390px) modes with a centered, scaled viewport frame and mode indication. The iframe's actual layout viewport changes with the selected mode; normal visitors are not forced into either layout.
+- Preview loading is gated to development and top-level browsing; production builds use the normal application entry without preview controls.
+- **Verified in browser:** Desktop and mobile modes rendered the application at their configured viewport widths; route navigation worked; desktop Browse sorting and mobile navigation/filter interactions worked. A fresh page retained existing local listing and booking data.
+- **Verified in production output:** The production asset search found no preview-control, component, or 1440px-preview strings; the development-only toolbar is tree-shaken from the production bundle.
+- **Verified:** `npm run build`, `npm run lint`, and `git diff --check` completed successfully.
+- **Not yet verified:** Manual visual review across additional device/browser sizes, a production browser session, and assistive-technology testing.
+
+### Scope and checklist notes
+
+- Updated Milestone 10's checklist to reflect the implemented browser-local management behavior, while leaving reliable availability updates unchecked and documenting the missing data model.
+- Recorded the existing checklist discrepancy: Milestone 9: User Dashboard remains unchecked in `IMPLEMENTATION.md`, although the previous request described Milestones 1–9 as implemented. This work did not retroactively mark it complete.
