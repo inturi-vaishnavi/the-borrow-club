@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { Pencil, UserRound } from 'lucide-react'
 import { RentalRequestCard } from '../components/booking/RentalRequestCard'
+import { MyListingsSection } from '../components/listings/MyListingsSection'
 import { Button } from '../components/ui/Button'
 import { Card } from '../components/ui/Card'
 import { featuredRentals } from '../data/marketplace'
@@ -296,10 +297,10 @@ export function ProfilePage() {
                 <span className="font-sans text-sm">(owner)</span>
               </h3>
               <p className="mt-3 text-sm leading-6 text-muted-text">
-                The current demo has no account-to-listing ownership mapping.
-                Create a clearly labelled sample request to exercise simulated
-                owner approval or decline; this does not assert that the
-                profile owns the sample listing.
+                This illustrative inbox is separate from requests for locally
+                created listings. Create a clearly labelled sample request to
+                exercise simulated owner approval or decline; this does not
+                assert that the profile owns the sample listing.
               </p>
               <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-end">
                 <label
@@ -359,13 +360,7 @@ export function ProfilePage() {
             </p>
           </section>
 
-          <Card className="p-6 sm:p-8">
-            <h2 className="font-serif text-2xl text-primary">My Listings</h2>
-            <p className="mt-3 text-sm leading-6 text-muted-text">
-              No listings are connected to this demo profile. The owner-side
-              request example uses existing sample listing details only.
-            </p>
-          </Card>
+          <MyListingsSection />
 
           <Card className="p-6 sm:p-8">
             <h2 className="font-serif text-2xl text-primary">Account Settings</h2>

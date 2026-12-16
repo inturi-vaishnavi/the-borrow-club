@@ -6,6 +6,7 @@ import {
   useLocationPreference,
   type LocationOption,
 } from '../../hooks/useLocationPreference'
+import { useUserListings } from '../../hooks/useUserListings'
 import {
   filterAndSortListings,
   isBrowseSortOption,
@@ -43,6 +44,7 @@ function getLocationFromParams(
 export function BrowseLayout({ category }: BrowseLayoutProps) {
   const [searchParams, setSearchParams] = useSearchParams()
   const [preferredLocation, setPreferredLocation] = useLocationPreference()
+  const userListingRecords = useUserListings()
   const [isFilterDrawerOpen, setIsFilterDrawerOpen] = useState(false)
   const filterButtonRef = useRef<HTMLButtonElement>(null)
   const closeFilterDrawer = useCallback(
@@ -178,14 +180,25 @@ export function BrowseLayout({ category }: BrowseLayoutProps) {
     maxPriceValue !== null &&
     minPriceValue > maxPriceValue
 
+  const activeUserListings = useMemo(
+    () =>
+      userListingRecords
+        .filter((record) => record.status === 'active')
+        .map((record) => record.listing),
+    [userListingRecords],
+  )
+  const marketplaceListings = useMemo(
+    () => [...featuredRentals, ...activeUserListings],
+    [activeUserListings],
+  )
   const baseListings = useMemo(
     () =>
       category
-        ? featuredRentals.filter(
+        ? marketplaceListings.filter(
             (listing) => listing.categorySlug === category.slug,
           )
-        : featuredRentals,
-    [category],
+        : marketplaceListings,
+    [category, marketplaceListings],
   )
   const listings = useMemo(
     () =>
@@ -297,7 +310,7 @@ export function BrowseLayout({ category }: BrowseLayoutProps) {
         <p className="mt-5 text-base leading-7 text-muted-text">
           {category
             ? category.description
-            : 'Discover useful everyday items from people nearby. Browse the current sample collection and compare rental details.'}
+            : 'Discover useful everyday items from people nearby. Browse sample listings and locally saved demo listings, then compare rental details.'}
         </p>
 
         <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 border-y border-border py-4 text-sm text-muted-text">

@@ -67,6 +67,8 @@ export interface MarketplaceListing {
   categorySlug: string
   subcategorySlug?: string
   description: string
+  brand?: string
+  model?: string
   dailyPriceInr: number
   securityDepositInr: number
   minimumRentalDays: number
@@ -75,7 +77,13 @@ export interface MarketplaceListing {
   locality: string
   images: ListingImage[]
   includedAccessories: string[]
+  accessoriesDisclosure?: string
+  existingDamage?: string
   rentalTerms: string[]
+  pickupExpectations?: string
+  returnExpectations?: string
+  usageInstructions?: string
+  additionalConditions?: string
   availability: ListingAvailability
   owner: ListingOwner
 }

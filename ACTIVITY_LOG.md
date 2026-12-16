@@ -228,3 +228,16 @@
 - **Verified:** `npm run build`, `npm run lint`, and `git diff --check` completed successfully.
 - **Verified in browser:** Rental duration and total calculation, insufficient minimum-duration rejection, terms acknowledgement validation, pending-owner-approval confirmation, simulated owner approval/decline, renter cancellation, and request persistence after profile navigation/reload.
 - **Not yet verified:** Mobile/responsive visual review and later-dated active/overdue transitions.
+
+## 16 December 2026 - Listing Creation and Management (Product Milestone 9)
+
+### Browser-local listing demonstration
+
+- Implemented the existing `/list-item` route with basic information, canonical category/subcategory selection, item condition and disclosures, INR daily price and separate deposit, minimum rental duration, Hyderabad locality, photos, and owner-provided rental terms.
+- Added field validation, required ownership-authority and accuracy acknowledgements, a listing preview, edit-before-publish, stable listing IDs, and browser LocalStorage persistence.
+- Local photos accept JPEG, PNG, or WebP up to 1 MB per image, five images, and 2 MB combined. They are stored as data URLs in browser storage, not uploaded; storage quota failures are surfaced without reporting a successful save.
+- Added a demo-owner-scoped My Listings section with details links, same-ID editing, pause/reactivate, and confirmed deletion. Active demo listings appear in Browse/category results and Item Details; paused listings are hidden from discovery and cannot receive rental requests.
+- Kept existing sample listings and rental-request storage intact. Owner declarations and all listing information remain unverified; no moderation, identity verification, ownership review, availability calendar, backend publishing, or real marketplace status is claimed.
+- **Verified in browser:** Invalid empty-form feedback; local photo selection and preview; listing preview and local save; Item Details, Browse, and canonical category integration; editing while preserving the listing ID; pause/reactivate behavior; paused-item request boundary; and confirmed local deletion.
+- **Not yet verified:** Responsive/mobile visual and keyboard review, a full browser reload check for stored listing photos, malformed-storage and quota-failure behavior, and automated tests (no test runner is configured).
+- **Verified:** `npm run build`, `npm run lint`, and `git diff --check` completed successfully.

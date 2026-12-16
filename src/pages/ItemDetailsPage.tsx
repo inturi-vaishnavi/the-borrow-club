@@ -12,6 +12,7 @@ import { Badge } from '../components/ui/Badge'
 import { Card } from '../components/ui/Card'
 import { categories } from '../data/categories'
 import { featuredRentals } from '../data/marketplace'
+import { useUserListings } from '../hooks/useUserListings'
 import type { ListingImage, MarketplaceListing } from '../types/marketplace'
 
 const currencyFormatter = new Intl.NumberFormat('en-IN', {
@@ -211,7 +212,13 @@ function AvailabilityNote({ listing }: { listing: MarketplaceListing }) {
 export function ItemDetailsPage() {
   const { id } = useParams<{ id: string }>()
   const location = useLocation()
-  const listing = featuredRentals.find((item) => item.id === id)
+  const userListingRecords = useUserListings()
+  const userListingRecord = userListingRecords.find(
+    (record) => record.listing.id === id,
+  )
+  const listing =
+    featuredRentals.find((item) => item.id === id) ??
+    userListingRecord?.listing
   const browsePath = getBrowseReturnPath(location.state, location.search)
 
   if (!listing) return <MissingItem browsePath={browsePath} />
@@ -220,6 +227,11 @@ export function ItemDetailsPage() {
     (item) => item.slug === listing.categorySlug,
   )
   const similarListings = featuredRentals
+    .concat(
+      userListingRecords
+        .filter((record) => record.status === 'active')
+        .map((record) => record.listing),
+    )
     .filter(
       (item) =>
         item.categorySlug === listing.categorySlug && item.id !== listing.id,
@@ -282,12 +294,48 @@ export function ItemDetailsPage() {
             </p>
           </div>
 
-          <RentalRequestFlow listing={listing} />
+          {userListingRecord?.status === 'paused' ? (
+            <Card className="mt-6 border-border p-5 shadow-none">
+              <p className="font-semibold text-primary">
+                This local demo listing is paused.
+              </p>
+              <p className="mt-2 text-sm leading-6 text-muted-text">
+                It is not shown in Browse and cannot receive rental requests
+                until reactivated by its demo owner.
+              </p>
+            </Card>
+          ) : (
+            <RentalRequestFlow listing={listing} />
+          )}
         </section>
       </div>
 
       <div className="mt-10 grid gap-10 lg:mt-14 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-16">
         <div>
+          {(listing.brand || listing.model || listing.existingDamage) && (
+            <ListingSection title="Item details">
+              <dl className="space-y-3">
+                {(listing.brand || listing.model) && (
+                  <div>
+                    <dt className="text-muted-text">Brand and model</dt>
+                    <dd className="font-medium text-primary">
+                      {[listing.brand, listing.model].filter(Boolean).join(' · ')}
+                    </dd>
+                  </div>
+                )}
+                {listing.existingDamage && (
+                  <div>
+                    <dt className="text-muted-text">
+                      Existing damage disclosure (owner-provided)
+                    </dt>
+                    <dd className="font-medium text-primary">
+                      {listing.existingDamage}
+                    </dd>
+                  </div>
+                )}
+              </dl>
+            </ListingSection>
+          )}
           <ListingSection title="About this item">
             <p>{listing.description}</p>
           </ListingSection>

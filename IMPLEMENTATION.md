@@ -144,21 +144,23 @@ The product request calls this Milestone 8. This master checklist retains its ex
 
 **Acceptance criteria:** A valid request is saved only to the local browser and displayed as pending owner approval. It is not a real booking, is not sent to an owner, and does not trigger a payment or notification. Invalid dates and insufficient duration are rejected. The return date is exclusive when calculating rental days. The local demo owner view can approve/decline an explicitly illustrative incoming request; invalid transitions are blocked. Availability, backend identity/authorization, payment, and real notification behavior remain deferred.
 
-## Milestone 8: Listing Creation and Management
+## Milestone 8 (product sequence Milestone 9): Listing Creation and Management
 
-- [ ] Define a typed listing model and creation payload.
-- [ ] Create a listing form for title, description, category, price, and availability.
-- [ ] Add image URL or upload strategy appropriate to the MVP.
-- [ ] Validate required fields and numeric constraints.
-- [ ] Add listing creation confirmation and error feedback.
-- [ ] Persist new listings through the LocalStorage data layer.
-- [ ] Create a listing management view.
-- [ ] Support editing existing listing fields.
-- [ ] Support removing a listing with an explicit confirmation.
-- [ ] Prevent removal or editing of data that does not belong to the current local user context.
-- [ ] Verify newly created listings appear in marketplace discovery.
+The checklist keeps its established numbering; this is the listing-creation milestone requested as product Milestone 9. The current implementation is a browser-local demonstration for the illustrative profile only.
 
-**Acceptance criteria:** Owners can create, edit, and remove valid listings; invalid submissions do not mutate stored data.
+- [x] Reuse the canonical marketplace listing contract and category/subcategory taxonomy; add optional owner-provided details and a separate local ownership/status record.
+- [x] Build `/list-item` sections for title, canonical category/subcategory, description, condition, optional brand/model, accessories and damage disclosures, INR pricing/deposit/minimum duration, Hyderabad locality, photos, and rental terms.
+- [x] Validate required disclosures, valid taxonomy values, positive daily price, non-negative deposit, minimum duration, and owner declarations before showing the preview.
+- [x] Add an item preview using the existing product-card conventions, with a return-to-edit path before publishing.
+- [x] Select, preview, and remove up to five local JPEG/PNG/WebP images; enforce 1 MB per file and 2 MB combined, store image data URLs locally rather than transient blob URLs, and use existing missing-image fallbacks.
+- [x] Save new listings with stable IDs in browser LocalStorage and label them as local demo data, not platform-reviewed/verified/approved or real-marketplace listings.
+- [x] Integrate active local listings into Browse and category results and resolve them on Item Details; paused listings are omitted from discovery and cannot receive demo rental requests.
+- [x] Add a My Listings view scoped to the current demo owner, with details, same-ID editing, pause/reactivate, and confirmed deletion.
+- [x] Validate and ignore malformed listing records; surface local-storage write failures without reporting a successful save.
+- [ ] Add automated tests when a project test runner is introduced.
+- [ ] Implement authentication/authorization, remote persistence, image hosting, moderation or ownership verification, availability, and real marketplace publishing.
+
+**Acceptance criteria:** A valid owner-provided listing is previewed before being saved locally, can be opened from Browse/category results and Item Details, and can be edited without changing its ID. Only records belonging to the current demo owner expose management controls. Pausing hides a listing from discovery; confirmed deletion removes its local record. Invalid input or a storage failure does not report a successful save. None of these demo states imply identity checks, independent ownership verification, platform moderation, confirmed availability, or publication to a real marketplace.
 
 ## Milestone 9: User Dashboard
 
