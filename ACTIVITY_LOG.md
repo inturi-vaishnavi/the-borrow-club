@@ -283,3 +283,18 @@
 - Restored the original browser LocalStorage values after temporary browser tests. No test harness, test data, extra storage key, dependency, or test-only source change was retained.
 - **Verified:** `npm run build`, `npm run lint`, and `git diff --check` completed successfully.
 - **Not implemented:** Server-backed identity/authorization, remote persistence, real owner notifications, payment, or confirmed bookings. This milestone remains a clearly labeled local frontend demonstration.
+
+## 17 December 2026 - LocalStorage and Data Management (Milestone 11)
+
+### Versioned typed persistence
+
+- Added a shared typed LocalStorage layer with versioned keys, schema-versioned envelopes, validated reads, safe writes, and storage-error handling.
+- Added compatible legacy migration for existing raw listing/request arrays and the previous unversioned location preference. Incompatible schema versions or invalid root shapes are isolated as malformed data and cannot be overwritten by normal mutations.
+- Routed user listings, rental requests, and location preference through the shared typed storage helpers. Domain mutations now update in-memory state only after a successful storage write; failed writes do not create optimistic session-only records.
+- Added a confirmation-gated Profile reset for this browser's demo listings, rental requests, and location preference. Reset clears only local demo keys and reports failure without claiming success.
+- Added development-only opt-in seeding through `?seed-demo=1`. The seed creates a clearly labelled local demo listing and owner-example request only when the relevant storage is ready and empty.
+- Kept the existing LocalStorage key names for listings and requests so saved records remain compatible. The location preference moved to a versioned key with legacy-key migration.
+- **Verified in browser:** The development-only seed created a local demo listing and pending owner example, and the records remained visible after reload. A malformed local listing record produced an unavailable-state warning and disabled persistent mutations; the reset control cleared the browser-local demo data and returned the profile to empty states.
+- **Verified in browser:** Reset was confirmed with the browser dialog and displayed a local success message. The alias-origin test data was reset afterward so the test browser was left without seeded demo records.
+- **Verified:** `npm run build`, `npm run lint`, and `git diff --check` completed successfully.
+- **Not yet verified:** A real browser quota-exceeded or denied-storage condition, incompatible schema-version migration behavior, and automated storage tests because no test runner is configured.

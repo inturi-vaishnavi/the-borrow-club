@@ -16,6 +16,12 @@ function renderApplication() {
   )
 }
 
+if (import.meta.env.DEV) {
+  void import('./lib/devSeed').then(({ seedLocalDemoDataFromQuery }) => {
+    seedLocalDemoDataFromQuery()
+  })
+}
+
 if (import.meta.env.DEV && window.self === window.top) {
   void import('./dev/ResponsivePreview').then(({ ResponsivePreview }) => {
     root.render(

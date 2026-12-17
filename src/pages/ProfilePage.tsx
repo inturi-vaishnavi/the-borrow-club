@@ -6,6 +6,7 @@ import { MyListingsSection } from '../components/listings/MyListingsSection'
 import { Button } from '../components/ui/Button'
 import { Card } from '../components/ui/Card'
 import { DEMO_PROFILE } from '../data/demoProfile'
+import { resetLocalDemoData } from '../lib/localData'
 
 interface DemoProfile {
   name: string
@@ -36,6 +37,19 @@ export function ProfilePage() {
     setDraft(profile)
     setIsEditing(false)
     setStatusMessage('')
+  }
+
+  const handleReset = () => {
+    const confirmed = window.confirm(
+      'Reset this browser’s local demo listings, rental requests and location preference? This cannot be undone.',
+    )
+    if (!confirmed) return
+
+    setStatusMessage(
+      resetLocalDemoData()
+        ? 'Local demo data reset. Listings, rental requests and location preference were cleared from this browser.'
+        : 'Local demo data could not be reset because browser storage was unavailable.',
+    )
   }
 
   const initials = profile.name
@@ -196,6 +210,25 @@ export function ProfilePage() {
               Account settings are not connected. This demo does not change real
               account information.
             </p>
+            <div className="mt-5 border-t border-border pt-5">
+              <h3 className="font-serif text-lg text-primary">
+                Reset local demo data
+              </h3>
+              <p className="mt-2 text-sm leading-6 text-muted-text">
+                Removes this browser’s demo listings, rental requests and
+                location preference. It does not affect any real account or
+                server data.
+              </p>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                className="mt-4 border-dusty-rose/50 text-dusty-rose hover:bg-dusty-rose/5"
+                onClick={handleReset}
+              >
+                Reset local demo data
+              </Button>
+            </div>
           </Card>
 
           <p aria-live="polite" className="min-h-6 text-sm text-muted-text">

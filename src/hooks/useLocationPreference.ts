@@ -1,4 +1,11 @@
 import { useCallback, useSyncExternalStore } from 'react'
+import {
+  LEGACY_LOCATION_STORAGE_KEY,
+  LOCAL_STORAGE_KEYS,
+  readVersionedStorage,
+  writeVersionedStorage,
+} from '../lib/storage'
+import type { StorageValidationResult } from '../lib/storage'
 
 export const LOCATION_OPTIONS = [
   'Hyderabad',
@@ -11,7 +18,7 @@ export const LOCATION_OPTIONS = [
 
 export type LocationOption = (typeof LOCATION_OPTIONS)[number]
 
-const LOCATION_STORAGE_KEY = 'the-borrow-club-location'
+const LOCATION_STORAGE_KEY = LOCAL_STORAGE_KEYS.location
 const DEFAULT_LOCATION: LocationOption = 'Hyderabad'
 const locationListeners = new Set<() => void>()
 let currentLocation = readStoredLocation()
@@ -20,29 +27,37 @@ function isLocationOption(value: string): value is LocationOption {
   return LOCATION_OPTIONS.some((option) => option === value)
 }
 
+function validateLocation(
+  value: unknown,
+): StorageValidationResult<LocationOption> {
+  return typeof value === 'string' && isLocationOption(value)
+    ? { data: value, status: 'ready' }
+    : { data: DEFAULT_LOCATION, status: 'malformed' }
+}
+
 function readStoredLocation(): LocationOption {
-  try {
-    const storedLocation = window.localStorage.getItem(LOCATION_STORAGE_KEY)
-
-    if (storedLocation && isLocationOption(storedLocation)) {
-      return storedLocation
-    }
-  } catch (error) {
-    console.warn('Unable to read the saved location preference.', error)
-  }
-
-  return DEFAULT_LOCATION
+  return readVersionedStorage(
+    LOCATION_STORAGE_KEY,
+    DEFAULT_LOCATION,
+    validateLocation,
+    {
+      key: LEGACY_LOCATION_STORAGE_KEY,
+      validate: validateLocation,
+    },
+  ).data
 }
 
 function subscribeToLocation(listener: () => void) {
   locationListeners.add(listener)
 
   const handleStorage = (event: StorageEvent) => {
-    if (event.key === LOCATION_STORAGE_KEY && event.newValue) {
-      if (isLocationOption(event.newValue)) {
-        currentLocation = event.newValue
-        listener()
-      }
+    if (
+      event.key === LOCATION_STORAGE_KEY ||
+      event.key === LEGACY_LOCATION_STORAGE_KEY ||
+      event.key === null
+    ) {
+      currentLocation = readStoredLocation()
+      listener()
     }
   }
 
@@ -59,14 +74,14 @@ function getLocationSnapshot() {
 }
 
 function setLocationPreference(location: LocationOption) {
+  if (!writeVersionedStorage(LOCATION_STORAGE_KEY, location)) return
+
   currentLocation = location
+  locationListeners.forEach((listener) => listener())
+}
 
-  try {
-    window.localStorage.setItem(LOCATION_STORAGE_KEY, location)
-  } catch (error) {
-    console.warn('Unable to save the location preference.', error)
-  }
-
+export function resetLocationPreference() {
+  currentLocation = DEFAULT_LOCATION
   locationListeners.forEach((listener) => listener())
 }
 

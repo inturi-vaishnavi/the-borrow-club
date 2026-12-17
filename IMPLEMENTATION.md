@@ -195,19 +195,19 @@ The checklist keeps its established numbering; this is the listing-creation mile
 
 ## Milestone 11: LocalStorage and Data Management
 
-- [ ] Define versioned LocalStorage keys and a storage schema.
-- [ ] Create typed storage read/write helpers.
-- [ ] Validate data read from LocalStorage before use.
-- [ ] Add migration or reset behavior for incompatible stored versions.
-- [ ] Add safe handling for unavailable, denied, or full storage.
-- [ ] Add a development-only sample-data seeding strategy.
-- [ ] Add a user-visible reset option only if it is safe and clearly described.
-- [ ] Centralize all domain persistence through repository/service functions.
-- [ ] Add optimistic UI updates only where rollback is defined.
-- [ ] Verify persistence across reloads in the same browser profile.
-- [ ] Verify the app recovers from malformed JSON and invalid object shapes.
+- [x] Define versioned LocalStorage keys and a schema-versioned storage envelope.
+- [x] Create typed storage read/write helpers.
+- [x] Validate data read from LocalStorage before use.
+- [x] Add migration for compatible legacy values and a confirmed reset for incompatible or unsafe stored versions.
+- [x] Add safe handling for unavailable, denied, or full storage.
+- [x] Add a development-only sample-data seeding strategy using a query flag.
+- [x] Add a clearly described, confirmation-gated reset option for local demo data.
+- [x] Centralize domain persistence through typed repository/service functions.
+- [x] Avoid optimistic UI updates; domain mutations update only after a successful storage write.
+- [x] Verify persistence across reloads in the same browser profile.
+- [x] Verify the app isolates malformed JSON and invalid object shapes without overwriting saved data.
 
-**Acceptance criteria:** Storage failures do not crash the app, malformed data is isolated, and all domain reads/writes use the same typed layer.
+**Acceptance criteria:** Storage failures do not crash the app, malformed data is isolated, and all domain reads/writes use the same typed layer. Compatible legacy arrays and location values migrate to the versioned schema; incompatible or invalid data remains unavailable for mutation until a clearly described reset is confirmed. Development-only seeding is opt-in and production builds do not expose it.
 
 ## Milestone 12: Validation, Notifications and Error States
 

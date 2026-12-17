@@ -5,9 +5,14 @@ import {
   type RentalRequestSource,
   type RentalRequestStatus,
 } from '../types/rentalRequest'
-import type { LocalDataStatus } from '../types/localData'
+import type { StorageValidationResult } from './storage'
+import {
+  LOCAL_STORAGE_KEYS,
+  readVersionedStorage,
+  writeVersionedStorage,
+} from './storage'
 
-const STORAGE_KEY = 'the-borrow-club-rental-requests-v1'
+const STORAGE_KEY = LOCAL_STORAGE_KEYS.rentalRequests
 const requestListeners = new Set<() => void>()
 
 export interface NewRentalRequest {
@@ -137,54 +142,31 @@ function isRentalRequest(value: unknown): value is RentalRequest {
   )
 }
 
-interface RentalRequestReadResult {
-  requests: RentalRequest[] | null
-  status: LocalDataStatus
-}
-
-function readStoredRequests(): RentalRequestReadResult {
-  if (typeof window === 'undefined') {
-    return { requests: null, status: 'unavailable' }
+function validateStoredRequests(
+  value: unknown,
+): StorageValidationResult<RentalRequest[]> {
+  if (!Array.isArray(value)) {
+    console.warn('Saved rental demo data has an unexpected format.')
+    return { data: [], status: 'malformed' }
   }
 
-  let stored: string | null
-  try {
-    stored = window.localStorage.getItem(STORAGE_KEY)
-  } catch (error) {
-    console.warn('Unable to read saved rental demo data.', error)
-    return { requests: null, status: 'unavailable' }
-  }
-
-  if (stored === null) return { requests: [], status: 'ready' }
-
-  let parsed: unknown
-  try {
-    parsed = JSON.parse(stored)
-  } catch (error) {
-    console.warn('Saved rental demo data is malformed.', error)
-    return { requests: null, status: 'malformed' }
-  }
-
-  if (!Array.isArray(parsed)) {
-    console.warn(
-      'Saved rental demo data has an unexpected format; ignoring it.',
-    )
-    return { requests: null, status: 'malformed' }
-  }
-
-  const validRequests = parsed.filter(isRentalRequest)
-  if (validRequests.length !== parsed.length) {
+  const validRequests = value.filter(isRentalRequest)
+  if (validRequests.length !== value.length) {
     console.warn(
       'Some saved rental requests were malformed and have been ignored.',
     )
-    return { requests: validRequests, status: 'malformed' }
+    return { data: validRequests, status: 'malformed' }
   }
 
-  return { requests: validRequests, status: 'ready' }
+  return { data: validRequests, status: 'ready' }
 }
 
-const initialRead = readStoredRequests()
-let currentRequests = initialRead.requests ?? []
+const initialRead = readVersionedStorage(
+  STORAGE_KEY,
+  [],
+  validateStoredRequests,
+)
+let currentRequests = initialRead.data
 let storageStatus = initialRead.status
 
 function notifyListeners() {
@@ -195,8 +177,12 @@ function subscribeToRequests(listener: () => void) {
   requestListeners.add(listener)
   const handleStorage = (event: StorageEvent) => {
     if (event.key === STORAGE_KEY || event.key === null) {
-      const result = readStoredRequests()
-      if (result.requests !== null) currentRequests = result.requests
+      const result = readVersionedStorage(
+        STORAGE_KEY,
+        [],
+        validateStoredRequests,
+      )
+      currentRequests = result.data
       storageStatus = result.status
       notifyListeners()
     }
@@ -218,21 +204,23 @@ export function getRentalRequestsStorageStatus() {
 }
 
 function saveRequests(requests: RentalRequest[]): boolean {
-  currentRequests = requests
-  let storedLocally = false
+  if (storageStatus !== 'ready') return false
 
-  if (storageStatus === 'ready') {
-    try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(requests))
-      storedLocally = true
-    } catch (error) {
-      console.warn('Unable to save rental demo data in this browser.', error)
-      storageStatus = 'unavailable'
-    }
+  if (!writeVersionedStorage(STORAGE_KEY, requests)) {
+    storageStatus = 'unavailable'
+    notifyListeners()
+    return false
   }
 
+  currentRequests = requests
   notifyListeners()
-  return storedLocally
+  return true
+}
+
+export function resetRentalRequests() {
+  currentRequests = []
+  storageStatus = 'ready'
+  notifyListeners()
 }
 
 function generateRequestId() {
